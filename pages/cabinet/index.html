@@ -987,6 +987,17 @@ main.pg{overflow-x:clip;}   /* the beam of the van at the last stage reaches pas
 @media (max-width:560px){ .bk-footer{contain-intrinsic-height:auto 1048.36px;} }
 @media (max-width:480px){ .bk-footer{contain-intrinsic-height:auto 1039.03px;} }
 @media (max-width:400px){ .bk-footer{contain-intrinsic-height:auto 1089.19px;} }
+
+/* final: the acid button no longer twitches under the cursor. On a hover it goes 2 px up-left (as before; in a catalog card
+   the card goes 3 px more), and a cursor at its lower or right edge was left behind — the hover went off, the button came
+   back, the hover came on, and so on. While it is hovered, an invisible ::after 6 px larger down-right keeps the cursor on it
+   (only while hovered, so it never takes a click from a neighbour). Nothing is drawn: the look at rest and on a hover is the
+   same, and the label keeps its ClearType (position:relative only while hovered: a positioned button at rest, painted on its
+   own, lost ClearType on a dark block) */
+@media (hover:hover){
+  .btn-acid:hover{position:relative;}
+  .btn-acid:hover::after{content:"";position:absolute;left:0;top:0;right:-6px;bottom:-6px;}
+}
 </style>
 <style>
 html.gate-on{scrollbar-width:none;}
@@ -1152,26 +1163,26 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 
   <nav class="mobile-drawer">
     <div class="flex-between" style="margin-bottom:20px;">
-      <a href="../home/" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
+      <a href="../home/index.html" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
         <div><b>Шина buy</b></div>
       </a>
       <button class="btn-icon drawer-close" aria-label="Закрити"><svg class="icon">
           <use href="#icon-close"></use>
         </svg></button>
     </div>
-    <div class="drawer-item"><a href="../home/">Головна</a></div>
+    <div class="drawer-item"><a href="../home/index.html">Головна</a></div>
     <div class="drawer-item"><a href="#">Каталог шин <svg class="icon">
           <use href="#icon-chevron-down"></use>
         </svg></a>
       <div class="sub">
-        <a href="../catalog/">Всі шини</a>
-        <a href="../catalog/?season=winter">Зимові</a>
-        <a href="../catalog/?season=summer">Літні</a>
-        <a href="../catalog/?season=all">Всесезонні</a>
+        <a href="../catalog/index.html">Всі шини</a>
+        <a href="../catalog/index.html?season=winter">Зимові</a>
+        <a href="../catalog/index.html?season=summer">Літні</a>
+        <a href="../catalog/index.html?season=all">Всесезонні</a>
       </div>
     </div>
-    <div class="drawer-item"><a href="#">Про нас</a></div>
-    <div class="drawer-item"><a href="#">Контакти</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html#about">Про нас</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html">Контакти</a></div>
     <div class="drawer-phones" style="margin-top:24px;">
       <span class="drawer-phones-label">Зателефонуйте нам</span>
       <a href="tel:+380501234567">+38 (050) 123-45-67 <small>Київстар</small></a>
@@ -1203,7 +1214,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
             <use href="#icon-menu"></use>
           </svg></button>
 
-        <a href="../home/" class="logo">
+        <a href="../home/index.html" class="logo">
           <img class="mark" src="img/mark.webp" alt="Шина buy">
           <div><b>Шина buy</b><span
               style="display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px;">магазин
@@ -1211,36 +1222,36 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
         </a>
 
         <ul class="main-nav">
-          <li><a href="../home/">Головна</a></li>
+          <li><a href="../home/index.html">Головна</a></li>
           <li>
-            <a href="../catalog/">Каталог шин <svg class="icon">
+            <a href="../catalog/index.html">Каталог шин <svg class="icon">
                 <use href="#icon-chevron-down"></use>
               </svg></a>
             <div class="mega">
               <div>
                 <h5>Сезон</h5>
-                <a href="../catalog/?season=winter">Зимові шини</a>
-                <a href="../catalog/?season=summer">Літні шини</a>
-                <a href="../catalog/?season=all">Всесезонні шини</a>
+                <a href="../catalog/index.html?season=winter">Зимові шини</a>
+                <a href="../catalog/index.html?season=summer">Літні шини</a>
+                <a href="../catalog/index.html?season=all">Всесезонні шини</a>
               </div>
               <div>
                 <h5>Діаметр</h5>
-                <a href="../catalog/?r=15">R15</a>
-                <a href="../catalog/?r=16">R16</a>
-                <a href="../catalog/?r=17">R17</a>
-                <a href="../catalog/?r=18">R18</a>
+                <a href="../catalog/index.html?r=15">R15</a>
+                <a href="../catalog/index.html?r=16">R16</a>
+                <a href="../catalog/index.html?r=17">R17</a>
+                <a href="../catalog/index.html?r=18">R18</a>
               </div>
               <div>
                 <h5>Популярні бренди</h5>
-                <a href="../catalog/?brand=michelin">Michelin</a>
-                <a href="../catalog/?brand=continental">Continental</a>
-                <a href="../catalog/?brand=nokian">Nokian</a>
-                <a href="../catalog/?brand=goodyear">Goodyear</a>
+                <a href="../catalog/index.html?brand=michelin">Michelin</a>
+                <a href="../catalog/index.html?brand=continental">Continental</a>
+                <a href="../catalog/index.html?brand=nokian">Nokian</a>
+                <a href="../catalog/index.html?brand=goodyear">Goodyear</a>
               </div>
             </div>
           </li>
-          <li><a href="#">Про нас</a></li>
-          <li><a href="#">Контакти</a></li>
+          <li><a href="../service/contacts.html#about">Про нас</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
         </ul>
 
         <div class="phone-drop hide-mobile">
@@ -1264,13 +1275,13 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
           <button class="btn-icon" data-search-open aria-label="Пошук"><svg class="icon">
               <use href="#icon-search"></use>
             </svg></button>
-          <a class="btn-icon hide-mobile" href="#" aria-label="Кабінет"><svg class="icon">
+          <a class="btn-icon hide-mobile" href="login.html" aria-label="Кабінет"><svg class="icon">
               <use href="#icon-user"></use>
             </svg></a>
-          <a class="btn-icon hide-mobile action-btn" href="#" aria-label="Обране"><svg class="icon">
+          <a class="btn-icon hide-mobile action-btn" href="../checkout/index.html#fav" aria-label="Обране"><svg class="icon">
               <use href="#icon-heart"></use>
             </svg><span class="action-count">2</span></a>
-          <a class="btn-icon action-btn" href="#" aria-label="Кошик"><svg class="icon">
+          <a class="btn-icon action-btn" href="../checkout/index.html" aria-label="Кошик"><svg class="icon">
               <use href="#icon-cart"></use>
             </svg><span class="action-count">3</span></a>
         </div>
@@ -1280,13 +1291,13 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 </div>
 <main class="pg cb" id="cb">
 <div class="pg-wrap">
-  <nav class="crumbs" aria-label="Ви тут"><a href="../home/">Головна</a><i>/</i><span>Кабінет</span></nav>
+  <nav class="crumbs" aria-label="Ви тут"><a href="../home/index.html">Головна</a><i>/</i><span>Кабінет</span></nav>
   <div class="cb-head">
     <div class="cb-hi"><span class="cb-av">ОК</span><div><h1 class="h1">Привіт, <mark>Олександре</mark></h1><p class="lead">Покупець з 2024 року · 3 замовлення</p></div></div>
     <div class="cb-bonus"><span>Бонуси</span><b>420 ₴</b><small>можна списати до 10% замовлення</small></div>
   </div>
   <div class="cb-grid">
-    <nav class="tabs" id="tabs" aria-label="Розділи кабінету"><a href="#track" class="tab" data-t="track" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Замовлення</span><i>1</i></a><a href="#garage" class="tab" data-t="garage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M6.5 20v-7h11v7M6.5 16h11"/></svg><span>Гараж</span><i>2</i></a><a href="#promo" class="tab" data-t="promo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14 7.5v10" stroke-dasharray="1.6 1.8"/></svg><span>Промокоди</span><i>3</i></a><a href="#profile" class="tab" data-t="profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg><span>Профіль</span></a><a href="../home/" class="tab out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h5.5v15H14M10 8l-4 4 4 4M6 12h10"/></svg><span>Вийти</span></a></nav>
+    <nav class="tabs" id="tabs" aria-label="Розділи кабінету"><a href="#track" class="tab" data-t="track" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Замовлення</span><i>1</i></a><a href="#garage" class="tab" data-t="garage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M6.5 20v-7h11v7M6.5 16h11"/></svg><span>Гараж</span><i>2</i></a><a href="#promo" class="tab" data-t="promo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14 7.5v10" stroke-dasharray="1.6 1.8"/></svg><span>Промокоди</span><i>3</i></a><a href="#profile" class="tab" data-t="profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg><span>Профіль</span></a><a href="../home/index.html" class="tab out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h5.5v15H14M10 8l-4 4 4 4M6 12h10"/></svg><span>Вийти</span></a></nav>
     <div class="panes">
 
       <section class="pane" id="p-track" data-t="track">
@@ -1320,7 +1331,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
   <div class="tr-sc"><span>0</span><span>1,6 ПДР</span><span>3,0 радимо</span><span>8 мм</span></div></div>
   <div class="gc-dot"><span>Вік шин за DOT 2324</span><b class="age" data-dot="2324">2 роки 5 місяців</b></div>
   <div class="gc-tip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 10v7"/></svg><span>У Києві середньодобова вже 5 днів нижче +7 °C — час ставити зимові.</span></div>
-  <a class="btn-acid gc-go" href="../catalog/?w=205&h=55&d=16&season=w">Підібрати зимові 205/55 R16 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn-acid gc-go" href="../catalog/index.html?w=205&h=55&d=16&season=w">Підібрати зимові 205/55 R16 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </article><article class="gc card" data-id="kod">
   <div class="gc-top"><div><h3>Škoda Kodiaq</h3><span class="gc-y">2021 · 235/55 R18</span></div><span class="plate"><i>UA</i>KA 0815 AB</span></div>
   <div class="gc-stage"><div class="gc-car"><svg class="car-svg" viewBox="-160 -1980 5200 2500" aria-hidden="true"><g class="drv"><g transform="translate(205 0) scale(1.92217) translate(0 -871) rotate(0.079 378 684)"><defs><linearGradient id="g1v717b" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="871"><stop offset="0" stop-color="#fbfaf7"/><stop offset="0.343" stop-color="#f5f4f0"/><stop offset="0.430" stop-color="#e4e2db"/><stop offset="0.529" stop-color="#f0efea"/><stop offset="0.693" stop-color="#d8d6ce"/><stop offset="1" stop-color="#bdbbb3"/></linearGradient><linearGradient id="g1v717g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80868f"/><stop offset=".5" stop-color="#3d4249"/><stop offset="1" stop-color="#202328"/></linearGradient><radialGradient id="g1v717r"><stop offset=".5" stop-color="#cfcdc6"/><stop offset=".88" stop-color="#f4f3ef"/><stop offset="1" stop-color="#9c9a93"/></radialGradient><radialGradient id="g1v717t"><stop offset=".62" stop-color="#16181d"/><stop offset=".82" stop-color="#2e3239"/><stop offset="1" stop-color="#15171b"/></radialGradient><radialGradient id="g1v717s"><stop offset="0" stop-color="#14161a" stop-opacity=".5"/><stop offset="1" stop-color="#14161a" stop-opacity="0"/></radialGradient></defs><clipPath id="g1v717bc"><path d="M2253 600L2246 535L2242 471L2235 419L2223 364L2216 286L2213 274L2203 250L2179 227L2140 172L2104 134L2091 108L2089 89L2086 85L2081 81L2065 75L2032 70L1919 61L1753 41L1683 36L1450 30L1202 37L1098 43L1013 51L953 62L906 75L891 81L839 113L685 198L620 232L606 238L555 253L522 257L378 270L302 281L235 295L219 300L160 323L144 331L96 350L79 362L66 377L62 388L61 404L59 410L55 417L44 430L34 447L23 477L20 496L19 547L20 552L28 567L36 597L35 608L29 623L31 643L30 648L25 653L13 662L2 669L0 672L0 682L1 688L6 691L107 708L163 710L183 712L636 716L680 714L1448 707L1555 711L1693 710L1958 705L2077 690L2136 678L2143 679L2154 685L2162 684L2193 670L2226 652L2234 646L2243 637L2247 630L2253 609Z"/></clipPath><clipPath id="g1v717gc"><rect x="-400" y="-2129" width="3053" height="3000"/></clipPath><clipPath id="g1v717wc"><path d="M690 256C690 256 765 197 800 172C835 147 870 120 900 104C930 88 980 74 980 74C980 74 1180 60 1300 58C1420 56 1596 56 1700 60C1804 64 1924 80 1924 80L1996 210L690 256Z"/></clipPath><clipPath id="g1v717gc0"><rect x="164" y="470" width="428" height="403"/></clipPath><clipPath id="g1v717gc1"><rect x="1620" y="472" width="420" height="395"/></clipPath><clipPath id="g1v717ac"><circle cx="378" cy="684" r="275"/><circle cx="1830" cy="682" r="270"/></clipPath><ellipse class="sh" cx="1126" cy="871" rx="1262" ry="47" fill="url(#g1v717s)"/><linearGradient id="g1v717bm" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ccf042" stop-opacity=".75"/><stop offset="1" stop-color="#ccf042" stop-opacity="0"/></linearGradient><g class="bd"><path class="lt beam" d="M76 361L-512 268L-512 565L76 425Z" fill="url(#g1v717bm)"/><path d="M2253 600L2246 535L2242 471L2235 419L2223 364L2216 286L2213 274L2203 250L2179 227L2140 172L2104 134L2091 108L2089 89L2086 85L2081 81L2065 75L2032 70L1919 61L1753 41L1683 36L1450 30L1202 37L1098 43L1013 51L953 62L906 75L891 81L839 113L685 198L620 232L606 238L555 253L522 257L378 270L302 281L235 295L219 300L160 323L144 331L96 350L79 362L66 377L62 388L61 404L59 410L55 417L44 430L34 447L23 477L20 496L19 547L20 552L28 567L36 597L35 608L29 623L31 643L30 648L25 653L13 662L2 669L0 672L0 682L1 688L6 691L107 708L163 710L183 712L636 716L680 714L1448 707L1555 711L1693 710L1958 705L2077 690L2136 678L2143 679L2154 685L2162 684L2193 670L2226 652L2234 646L2243 637L2247 630L2253 609Z" fill="url(#g1v717b)" stroke="#14161a" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1060 46L1084 36L1108 34L1133 33L1157 31L1182 30L1206 29L1231 28L1255 27L1279 27L1304 26L1328 25L1353 25L1377 24L1402 24L1426 23L1450 22L1475 23L1499 23L1524 23L1548 24L1573 25L1597 25L1621 26L1646 27L1670 28L1695 29L1719 31L1744 33L1768 35L1792 38L1817 41L1841 44L1866 47L1890 50L1915 59L1915 61L1890 59L1866 56L1841 53L1817 50L1792 47L1768 44L1744 42L1719 40L1695 38L1670 37L1646 36L1621 35L1597 34L1573 34L1548 33L1524 32L1499 32L1475 32L1450 31L1426 32L1402 33L1377 33L1353 34L1328 34L1304 35L1279 36L1255 36L1231 37L1206 38L1182 39L1157 40L1133 42L1108 43L1084 45L1060 48Z" fill="#24272c" stroke="#14161a" stroke-width=".6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><g clip-path="url(#g1v717bc)"><path d="M618 681L620 681L1440 673L1560 677L1590 677L1590 871L618 871Z" fill="#2b2e34"/><path d="M130 716L128 698L128 680L129 662L131 644L135 626L140 609L146 592L153 575L161 559L171 544L182 529L193 516L206 503L219 491L234 480L249 470L265 461L281 454L298 447L315 442L333 438L351 435L369 434L387 434L405 435L423 438L441 442L458 447L475 454L491 461L507 470L522 480L537 491L550 503L563 516L574 529L585 544L595 559L603 575L610 592L616 609L621 626L625 644L627 662L628 680L628 698L626 716ZM1582 711L1580 693L1580 675L1581 657L1584 639L1587 622L1592 605L1598 588L1606 571L1614 556L1624 541L1635 526L1646 512L1659 500L1672 488L1687 477L1702 467L1718 459L1734 451L1751 445L1768 440L1785 436L1803 433L1821 432L1839 432L1857 433L1875 436L1892 440L1909 445L1926 451L1942 459L1958 467L1973 477L1988 488L2001 500L2014 512L2025 526L2036 541L2046 556L2054 571L2062 588L2068 605L2073 622L2076 639L2079 657L2080 675L2080 693L2078 711Z" fill="#2b2e34" stroke="#14161a" stroke-width="1.1" stroke-linejoin="round" clip-path="url(#g1v717ac)" vector-effect="non-scaling-stroke"/><path d="M24 540C28 532 66 528 70 536C74 544 80 622 76 630C72 638 32 644 28 636C24 628 20 548 24 540Z" fill="#2b2e34" stroke="#14161a" stroke-width=".5" vector-effect="non-scaling-stroke"/><path d="M690 256C690 256 765 197 800 172C835 147 870 120 900 104C930 88 980 74 980 74C980 74 1180 60 1300 58C1420 56 1596 56 1700 60C1804 64 1924 80 1924 80L1996 210L690 256Z" fill="url(#g1v717g)" stroke="#14161a" stroke-width=".9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><g clip-path="url(#g1v717wc)"><path d="M1180 64L1230 62L1224 248L1176 250Z" fill="#16181c"/><path d="M1644 60L1676 60L1680 234L1648 236Z" fill="#16181c"/></g><g clip-path="url(#g1v717wc)" fill="#fff" opacity=".17"><path d="M846 276L935 276L1205 38L1117 38Z"/><path d="M1002 276L1039 276L1309 38L1273 38Z"/><path d="M1678 276L1751 276L2022 38L1949 38Z"/></g><path d="M636 260C636 260 620 427 620 500C620 573 636 696 636 696" fill="none" stroke="#14161a" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M1170 252L1164 692" fill="none" stroke="#14161a" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M1760 236C1760 236 1766 362 1754 400C1742 438 1710 434 1690 464C1670 494 1647 542 1636 580C1625 618 1624 692 1624 692" fill="none" stroke="#14161a" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M120 364C120 364 420 357 600 352C780 347 1000 339 1200 332C1400 325 1660 317 1800 312C1940 307 2040 300 2040 300" fill="none" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M120 364C120 364 420 357 600 352C780 347 1000 339 1200 332C1400 325 1660 317 1800 312C1940 307 2040 300 2040 300" fill="none" stroke="#8d8f94" stroke-width=".6" transform="translate(0 10)" vector-effect="non-scaling-stroke"/><path d="M640 664L1600 664" fill="none" stroke="#8d8f94" stroke-width=".7" vector-effect="non-scaling-stroke"/><rect x="1040" y="368" width="116" height="22" rx="11" fill="#d3d1ca" stroke="#14161a" stroke-width=".55" vector-effect="non-scaling-stroke"/><rect x="1580" y="354" width="116" height="22" rx="11" fill="#d3d1ca" stroke="#14161a" stroke-width=".55" vector-effect="non-scaling-stroke"/></g><path d="M690 260C692 250 710 220 720 212C730 204 758 200 770 200C782 200 812 208 820 216C828 224 840 250 836 260C832 270 806 296 790 300C774 304 716 301 704 296C692 291 688 270 690 260Z" fill="#e9e7e1" stroke="#14161a" stroke-width=".8" vector-effect="non-scaling-stroke"/><g clip-path="url(#g1v717bc)"><path d="M60 380C80 374 282 354 300 356C318 358 292 394 280 400C268 406 178 428 160 430C142 432 68 428 60 424C52 420 40 386 60 380Z" fill="#3b3f47" stroke="#14161a" stroke-width=".8" vector-effect="non-scaling-stroke"/><path class="lt" d="M70 388L287 365" stroke="#ccf042" stroke-width="9" stroke-linecap="round" stroke-opacity=".55" vector-effect="non-scaling-stroke"/><path d="M70 388L287 365" stroke="#ccf042" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="125" cy="406" r="20" fill="#cfd2d6"/><circle cx="203" cy="406" r="20" fill="#cfd2d6"/><path d="M2040 304C2053 300 2203 296 2216 300C2229 304 2208 342 2200 350C2192 358 2132 390 2120 390C2108 390 2067 357 2060 350C2053 343 2027 308 2040 304Z" fill="#4a3f42" stroke="#14161a" stroke-width=".8" vector-effect="non-scaling-stroke"/><path class="lt tl" d="M2040 304C2053 300 2203 296 2216 300C2229 304 2208 342 2200 350C2192 358 2132 390 2120 390C2108 390 2067 357 2060 350C2053 343 2027 308 2040 304Z" fill="#e5483d" fill-opacity=".85"/></g></g><g class="wl"><g clip-path="url(#g1v717gc0)"><circle cx="378" cy="684" r="194" fill="#202328" stroke="#14161a" stroke-width=".6" vector-effect="non-scaling-stroke"/><circle cx="378" cy="684" r="164" fill="none" stroke="#3b3f47" stroke-width=".6" vector-effect="non-scaling-stroke"/></g><g class="spin"><g class="rim"><circle cx="378" cy="684" r="140" fill="#2b2e34" stroke="#14161a" stroke-width=".6" vector-effect="non-scaling-stroke"/><circle cx="378" cy="684" r="130" fill="#3a3e45"/><circle cx="378" cy="684" r="134" fill="none" stroke="#d9d7d0" stroke-width="7"/><path d="M424 680L498 631L488 614L410 657Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M413 663L490 618" stroke="#8c9097" stroke-width="6"/><path d="M416 690L505 708L510 689L423 664Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M421 670L509 693" stroke="#8c9097" stroke-width="6"/><path d="M396 727L465 782L478 767L413 706Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M409 711L475 770" stroke="#8c9097" stroke-width="6"/><path d="M384 722L395 812L414 811L411 720Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M405 721L410 811" stroke="#8c9097" stroke-width="6"/><path d="M343 714L312 797L330 805L368 724Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M362 722L326 803" stroke="#8c9097" stroke-width="6"/><path d="M344 702L261 739L269 758L354 726Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M351 721L267 753" stroke="#8c9097" stroke-width="6"/><path d="M338 660L250 656L248 676L336 687Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M337 681L249 671" stroke="#8c9097" stroke-width="6"/><path d="M350 657L289 590L274 603L330 674Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M335 670L278 600" stroke="#8c9097" stroke-width="6"/><path d="M389 639L365 554L346 558L363 645Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M369 644L350 557" stroke="#8c9097" stroke-width="6"/><path d="M395 649L440 570L423 560L373 635Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M378 639L427 563" stroke="#8c9097" stroke-width="6"/><circle cx="378" cy="684" r="45" fill="#2b2e34" stroke="#14161a" stroke-width=".4" vector-effect="non-scaling-stroke"/><circle cx="405" cy="692" r="6" fill="#c9c7c0"/><circle cx="379" cy="712" r="6" fill="#c9c7c0"/><circle cx="352" cy="694" r="6" fill="#c9c7c0"/><circle cx="361" cy="662" r="6" fill="#c9c7c0"/><circle cx="394" cy="661" r="6" fill="#c9c7c0"/><circle cx="378" cy="684" r="15" fill="#ccf042" stroke="#14161a" stroke-width=".5" vector-effect="non-scaling-stroke"/></g></g></g><g class="wl"><g clip-path="url(#g1v717gc1)"><circle cx="1830" cy="682" r="190" fill="#202328" stroke="#14161a" stroke-width=".6" vector-effect="non-scaling-stroke"/><circle cx="1830" cy="682" r="160" fill="none" stroke="#3b3f47" stroke-width=".6" vector-effect="non-scaling-stroke"/></g><g class="spin"><g class="rim"><circle cx="1830" cy="682" r="136" fill="#2b2e34" stroke="#14161a" stroke-width=".6" vector-effect="non-scaling-stroke"/><circle cx="1830" cy="682" r="126" fill="#3a3e45"/><circle cx="1830" cy="682" r="130" fill="none" stroke="#d9d7d0" stroke-width="7"/><path d="M1870 702L1956 699L1956 680L1870 676Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1870 682L1956 684" stroke="#8c9097" stroke-width="6"/><path d="M1859 706L1923 766L1937 753L1877 688Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1873 692L1934 756" stroke="#8c9097" stroke-width="6"/><path d="M1823 726L1853 807L1871 802L1848 718Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1842 720L1867 803" stroke="#8c9097" stroke-width="6"/><path d="M1816 717L1779 797L1796 805L1839 729Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1834 726L1792 803" stroke="#8c9097" stroke-width="6"/><path d="M1786 689L1718 742L1729 758L1801 710Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1797 705L1726 754" stroke="#8c9097" stroke-width="6"/><path d="M1793 679L1705 669L1702 687L1788 705Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1789 699L1703 683" stroke="#8c9097" stroke-width="6"/><path d="M1809 642L1738 594L1727 609L1794 663Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1798 658L1729 606" stroke="#8c9097" stroke-width="6"/><path d="M1821 646L1804 559L1785 562L1795 649Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1801 649L1790 561" stroke="#8c9097" stroke-width="6"/><path d="M1862 650L1885 567L1867 561L1837 642Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1843 644L1871 563" stroke="#8c9097" stroke-width="6"/><path d="M1862 662L1939 619L1930 602L1850 639Z" fill="#dcdad3" stroke="#14161a" stroke-width=".35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1853 644L1932 606" stroke="#8c9097" stroke-width="6"/><circle cx="1830" cy="682" r="44" fill="#2b2e34" stroke="#14161a" stroke-width=".4" vector-effect="non-scaling-stroke"/><circle cx="1848" cy="702" r="6" fill="#c9c7c0"/><circle cx="1817" cy="706" r="6" fill="#c9c7c0"/><circle cx="1803" cy="677" r="6" fill="#c9c7c0"/><circle cx="1827" cy="655" r="6" fill="#c9c7c0"/><circle cx="1855" cy="671" r="6" fill="#c9c7c0"/><circle cx="1830" cy="682" r="15" fill="#ccf042" stroke="#14161a" stroke-width=".5" vector-effect="non-scaling-stroke"/></g></g></g></g></g><path d="M-150 3H5030" stroke="#14161a" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div><span class="gc-size"><b>235/55 R18</b>104V</span></div>
@@ -1330,7 +1341,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
   <div class="tr-sc"><span>0</span><span>1,6 ПДР</span><span>4,0 радимо</span><span>8 мм</span></div></div>
   <div class="gc-dot"><span>Вік шин за DOT 3820</span><b class="age" data-dot="3820" style="color: var(--bad);">6 років 2 місяці</b></div>
   <div class="gc-tip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 10v7"/></svg><span>Протектор зимових — 4,3 мм: це останній сезон. Нижче 4 мм шина гірше тримає сніг.</span></div>
-  <a class="btn-acid gc-go" href="../catalog/?w=235&h=55&d=18&season=w">Підібрати зимові 235/55 R18 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn-acid gc-go" href="../catalog/index.html?w=235&h=55&d=18&season=w">Підібрати зимові 235/55 R18 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </article>
           <button type="button" class="gc-add card" id="addCar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Додати авто</b><span>Марка, модель і рік — розмір шин підставимо самі</span></button>
         </div>
@@ -1393,31 +1404,31 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
       <details class="col" open>
         <summary>Каталог</summary>
         <ul>
-          <li><a href="#catalog?season=winter">Зимові шини</a></li>
-          <li><a href="#catalog?season=summer">Літні шини</a></li>
-          <li><a href="#catalog?season=all">Всесезонні шини</a></li>
-          <li><a href="#catalog">Підбір за розміром</a></li>
-          <li><a href="#catalog-car">Підбір за авто</a></li>
-          <li><a href="#brands">Бренди</a></li>
+          <li><a href="../catalog/index.html?season=winter">Зимові шини</a></li>
+          <li><a href="../catalog/index.html?season=summer">Літні шини</a></li>
+          <li><a href="../catalog/index.html?season=all">Всесезонні шини</a></li>
+          <li><a href="../catalog/index.html">Підбір за розміром</a></li>
+          <li><a href="../catalog/index.html">Підбір за авто</a></li>
+          <li><a href="../brand/index.html">Бренди</a></li>
         </ul>
       </details>
       <details class="col" open>
         <summary>Покупцям</summary>
         <ul>
-          <li><a href="#delivery">Доставка та оплата</a></li>
-          <li><a href="#credit">Оплата частинами</a></li>
-          <li><a href="#warranty">Гарантія і повернення</a></li>
-          <li><a href="#info">Дізнайся про свою шину</a><a class="hot" href="#info">гід</a></li>
-          <li><a href="#blog">Інфоцентр</a></li>
-          <li><a href="#cabinet">Мій гараж</a></li>
+          <li><a href="../service/delivery.html">Доставка та оплата</a></li>
+          <li><a href="../service/delivery.html#parts">Оплата частинами</a></li>
+          <li><a href="../service/warranty.html">Гарантія і повернення</a></li>
+          <li><a href="../info/index.html#faq-tyre">Дізнайся про свою шину</a><a class="hot" href="../info/index.html#faq-tyre">гід</a></li>
+          <li><a href="../info/index.html">Інфоцентр</a></li>
+          <li><a href="index.html#garage">Мій гараж</a></li>
         </ul>
       </details>
       <details class="col" open>
         <summary>Компанія</summary>
         <ul>
-          <li><a href="#about">Про нас</a></li>
+          <li><a href="../service/contacts.html#about">Про нас</a></li>
           <li><a href="#b2b">Юрособам і гурт</a></li>
-          <li><a href="#contacts">Контакти</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
           <li><a href="#reviews">Відгуки</a></li>
         </ul>
       </details>
@@ -1439,8 +1450,8 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
     <div class="legal">
       <span>© 2026 Шина buy · Інтернет-магазин шин</span>
       <nav aria-label="Юридична інформація">
-        <a href="#offer">Публічна оферта</a>
-        <a href="#privacy">Конфіденційність</a>
+        <a href="../service/offer.html">Публічна оферта</a>
+        <a href="../service/privacy.html">Конфіденційність</a>
       </nav>
       <div class="pay" aria-label="Способи оплати"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Частинами</span></div>
     </div>

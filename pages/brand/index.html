@@ -1012,6 +1012,17 @@ body,.bk-footer{background-color:#f2f1ec!important;background-image:url("data:im
 @media (max-width:480px){ [data-cv="nums"]{contain-intrinsic-height:auto 342.09px;} #hist{contain-intrinsic-height:auto 640.56px;} [data-cv="group"]{contain-intrinsic-height:auto 920.59px;} #reviews{contain-intrinsic-height:auto 1930.69px;} #models{contain-intrinsic-height:auto 1399.27px;} [data-cv="shop"]{contain-intrinsic-height:auto 784.69px;} #about{contain-intrinsic-height:auto 1677.59px;} [data-cv="more"]{contain-intrinsic-height:auto 445.59px;} .bk-footer{contain-intrinsic-height:auto 1039.03px;} }
 @media (max-width:400px){ [data-cv="nums"]{contain-intrinsic-height:auto 362.34px;} #hist{contain-intrinsic-height:auto 696.31px;} [data-cv="group"]{contain-intrinsic-height:auto 986.44px;} #reviews{contain-intrinsic-height:auto 2006.19px;} #about{contain-intrinsic-height:auto 1745.09px;} .bk-footer{contain-intrinsic-height:auto 1089.19px;} }
 #reviews{position:relative;z-index:1;}
+
+/* final: the acid button no longer twitches under the cursor. On a hover it goes 2 px up-left (as before; in a catalog card
+   the card goes 3 px more), and a cursor at its lower or right edge was left behind — the hover went off, the button came
+   back, the hover came on, and so on. While it is hovered, an invisible ::after 6 px larger down-right keeps the cursor on it
+   (only while hovered, so it never takes a click from a neighbour). Nothing is drawn: the look at rest and on a hover is the
+   same, and the label keeps its ClearType (position:relative only while hovered: a positioned button at rest, painted on its
+   own, lost ClearType on a dark block) */
+@media (hover:hover){
+  .btn-acid:hover{position:relative;}
+  .btn-acid:hover::after{content:"";position:absolute;left:0;top:0;right:-6px;bottom:-6px;}
+}
 </style>
 <style>
 html.gate-on{scrollbar-width:none;}
@@ -1177,26 +1188,26 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 
   <nav class="mobile-drawer">
     <div class="flex-between" style="margin-bottom:20px;">
-      <a href="../home/" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
+      <a href="../home/index.html" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
         <div><b>Шина buy</b></div>
       </a>
       <button class="btn-icon drawer-close" aria-label="Закрити"><svg class="icon">
           <use href="#icon-close"></use>
         </svg></button>
     </div>
-    <div class="drawer-item"><a href="../home/">Головна</a></div>
+    <div class="drawer-item"><a href="../home/index.html">Головна</a></div>
     <div class="drawer-item"><a href="#">Каталог шин <svg class="icon">
           <use href="#icon-chevron-down"></use>
         </svg></a>
       <div class="sub">
-        <a href="../catalog/">Всі шини</a>
-        <a href="../catalog/?season=winter">Зимові</a>
-        <a href="../catalog/?season=summer">Літні</a>
-        <a href="../catalog/?season=all">Всесезонні</a>
+        <a href="../catalog/index.html">Всі шини</a>
+        <a href="../catalog/index.html?season=winter">Зимові</a>
+        <a href="../catalog/index.html?season=summer">Літні</a>
+        <a href="../catalog/index.html?season=all">Всесезонні</a>
       </div>
     </div>
-    <div class="drawer-item"><a href="#">Про нас</a></div>
-    <div class="drawer-item"><a href="#">Контакти</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html#about">Про нас</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html">Контакти</a></div>
     <div class="drawer-phones" style="margin-top:24px;">
       <span class="drawer-phones-label">Зателефонуйте нам</span>
       <a href="tel:+380501234567">+38 (050) 123-45-67 <small>Київстар</small></a>
@@ -1228,7 +1239,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
             <use href="#icon-menu"></use>
           </svg></button>
 
-        <a href="../home/" class="logo">
+        <a href="../home/index.html" class="logo">
           <img class="mark" src="img/mark.webp" alt="Шина buy">
           <div><b>Шина buy</b><span
               style="display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px;">магазин
@@ -1236,36 +1247,36 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
         </a>
 
         <ul class="main-nav">
-          <li><a href="../home/">Головна</a></li>
+          <li><a href="../home/index.html">Головна</a></li>
           <li>
-            <a href="../catalog/">Каталог шин <svg class="icon">
+            <a href="../catalog/index.html">Каталог шин <svg class="icon">
                 <use href="#icon-chevron-down"></use>
               </svg></a>
             <div class="mega">
               <div>
                 <h5>Сезон</h5>
-                <a href="../catalog/?season=winter">Зимові шини</a>
-                <a href="../catalog/?season=summer">Літні шини</a>
-                <a href="../catalog/?season=all">Всесезонні шини</a>
+                <a href="../catalog/index.html?season=winter">Зимові шини</a>
+                <a href="../catalog/index.html?season=summer">Літні шини</a>
+                <a href="../catalog/index.html?season=all">Всесезонні шини</a>
               </div>
               <div>
                 <h5>Діаметр</h5>
-                <a href="../catalog/?r=15">R15</a>
-                <a href="../catalog/?r=16">R16</a>
-                <a href="../catalog/?r=17">R17</a>
-                <a href="../catalog/?r=18">R18</a>
+                <a href="../catalog/index.html?r=15">R15</a>
+                <a href="../catalog/index.html?r=16">R16</a>
+                <a href="../catalog/index.html?r=17">R17</a>
+                <a href="../catalog/index.html?r=18">R18</a>
               </div>
               <div>
                 <h5>Популярні бренди</h5>
-                <a href="../catalog/?brand=michelin">Michelin</a>
-                <a href="../catalog/?brand=continental">Continental</a>
-                <a href="../catalog/?brand=nokian">Nokian</a>
-                <a href="../catalog/?brand=goodyear">Goodyear</a>
+                <a href="../catalog/index.html?brand=michelin">Michelin</a>
+                <a href="../catalog/index.html?brand=continental">Continental</a>
+                <a href="../catalog/index.html?brand=nokian">Nokian</a>
+                <a href="../catalog/index.html?brand=goodyear">Goodyear</a>
               </div>
             </div>
           </li>
-          <li><a href="#">Про нас</a></li>
-          <li><a href="#">Контакти</a></li>
+          <li><a href="../service/contacts.html#about">Про нас</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
         </ul>
 
         <div class="phone-drop hide-mobile">
@@ -1289,13 +1300,13 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
           <button class="btn-icon" data-search-open aria-label="Пошук"><svg class="icon">
               <use href="#icon-search"></use>
             </svg></button>
-          <a class="btn-icon hide-mobile" href="#" aria-label="Кабінет"><svg class="icon">
+          <a class="btn-icon hide-mobile" href="../cabinet/login.html" aria-label="Кабінет"><svg class="icon">
               <use href="#icon-user"></use>
             </svg></a>
-          <a class="btn-icon hide-mobile action-btn" href="#" aria-label="Обране"><svg class="icon">
+          <a class="btn-icon hide-mobile action-btn" href="../checkout/index.html#fav" aria-label="Обране"><svg class="icon">
               <use href="#icon-heart"></use>
             </svg><span class="action-count">2</span></a>
-          <a class="btn-icon action-btn" href="#" aria-label="Кошик"><svg class="icon">
+          <a class="btn-icon action-btn" href="../checkout/index.html" aria-label="Кошик"><svg class="icon">
               <use href="#icon-cart"></use>
             </svg><span class="action-count">3</span></a>
         </div>
@@ -1305,7 +1316,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 </div>
 <main class="pg br2" id="br">
 <div class="pg-wrap">
-  <nav class="crumbs" aria-label="Ви тут"><a href="../home/">Головна</a><i>/</i><a href="../catalog/">Шини</a><i>/</i><span>Continental</span></nav>
+  <nav class="crumbs" aria-label="Ви тут"><a href="../home/index.html">Головна</a><i>/</i><a href="../catalog/index.html">Шини</a><i>/</i><span>Continental</span></nav>
   <section class="top">
     <div class="top-txt">
       <div class="blogo"><img src="img/continental.webp" alt="Continental" width="640" height="116"></div>
@@ -1313,7 +1324,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
       <p class="lead">Німецький виробник шин з 1871 року. Ставить шини на нові Volkswagen, BMW і Mercedes-Benz і найчастіше перемагає в незалежних тестах — особливо на мокрій дорозі.</p>
       <div class="facts"><div><b>Німеччина</b><span>Ганновер</span></div><div><b>з 1871</b><span>понад 150 років</span></div><div><b>11×</b><span>перше місце в тестах з 2019</span></div></div>
     </div>
-    <a class="flag card" href="../product/">
+    <a class="flag card" href="../product/index.html">
       <span class="tg tg-acid">Переможець ADAC 2024</span>
       <img src="img/pc7-1-300.webp" srcset="img/pc7-1-150.webp 1x, img/pc7-1-300.webp 2x" alt="Continental PremiumContact 7" width="640" height="640" fetchpriority="high">
       <span class="flag-t"><small>Головна літня модель</small><b>PremiumContact 7</b><span>Найкоротше гальмування на мокрому · від 3 170 ₴</span></span>
@@ -1361,7 +1372,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
   <div class="ml-side">
     <div class="ml-meta"><span><span class="st">★</span> <b>4,8</b> · 186 відгуків</span><span class="ml-eu"><span class="ar f-B">B</span><span class="ar w-A">A</span><span class="db">71 дБ</span></span><span class="mono">R15–R19 · 38 розмірів</span></div>
     <div class="ml-pr"><small>від</small> 3 170 <small>₴/шт</small></div>
-    <a class="btn-acid" href="../product/">Обрати розмір <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn-acid" href="../product/index.html">Обрати розмір <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </article><article class="ml card" data-s="s">
   <div class="ml-ph is-stub"><img src="img/pc7-s.webp" alt="Continental EcoContact 6" width="360" height="360" loading="lazy"><span class="stub">фото моделі — згодом</span></div>
@@ -1412,7 +1423,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
     <a class="btn-acid" href="#">Обрати розмір <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </article></div>
-    <a class="btn-line all" href="../catalog/">Усі 322 розміри Continental у каталозі <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn-line all" href="../catalog/index.html">Усі 322 розміри Continental у каталозі <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </section>
 
   <section class="sec" data-cv="shop"><div class="sh"><div><div class="n"><b>08</b> Шина buy</div><h2>Чому купувати Continental у нас</h2></div></div><div class="why"><div class="wy"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span><b>Офіційне ввезення</b><p>Шини від офіційного імпортера, з документами й гарантією виробника.</p></div><div class="wy"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Свіжі шини</b><p>Відправляємо шини не старші за 12 місяців — дату видно в коді DOT.</p></div><div class="wy"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><b>Доставка за 1–2 дні</b><p>Безкоштовно Новою поштою від 4 шин.</p></div><div class="wy"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg></span><b>Оплата частинами</b><p>monobank і ПриватБанк — без переплати.</p></div><div class="wy"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M6.5 20v-7h11v7M6.5 16h11"/></svg></span><b>Сезонне зберігання</b><p>Збережемо ваші зняті шини до наступного сезону.</p></div></div></section>
@@ -1422,7 +1433,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
       <div class="faq"><h3>Питання</h3><details open><summary>Чи це офіційні шини Continental?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Так. Усі шини — з офіційного ввезення, з документами й гарантією виробника. Гарантійні випадки приймаємо в будь-якому нашому пункті.</p></details><details><summary>Де виготовлені шини Continental?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Залежно від моделі й розміру — на заводах у Чехії, Словаччині, Німеччині, Португалії, Румунії. Країну видно в коді DOT на боковині.</p></details><details><summary>Яку модель Continental взяти для міста?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Для легкового авто влітку — PremiumContact 7 або EcoContact 6 (економніша). Якщо не хочете міняти шини двічі на рік і зима м'яка — AllSeasonContact 2.</p></details><details><summary>Barum — це теж Continental?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Так, Barum входить до групи Continental і виробляється на її заводі в Чехії. Це шини середньої ціни на тих самих технологіях виробництва.</p></details><details><summary>Скільки сезонів служать шини Continental?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>При помірній їзді й правильному тиску — 4–6 сезонів. Найбільший ресурс — в EcoContact 6 і CrossContact ATR.</p></details></div>
     </div>
   </section>
-  <section class="sec" data-cv="more"><div class="sh"><div><div class="n"><b>10</b> інші бренди</div><h2>Порівняйте з іншими</h2></div><a class="btn-line" href="../catalog/">Увесь каталог <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="obs"><a href="#" class="ob"><img src="img/b-vredestein.webp" alt="Vredestein" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-toyo.svg" alt="Toyo" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-barum.svg" alt="Barum" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-lassa.webp" alt="Lassa" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-uniroyal.svg" alt="Uniroyal" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-sailun.webp" alt="Sailun" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-nitto.webp" alt="Nitto" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-riken.webp" alt="Riken" height="28" loading="lazy"></a></div></section>
+  <section class="sec" data-cv="more"><div class="sh"><div><div class="n"><b>10</b> інші бренди</div><h2>Порівняйте з іншими</h2></div><a class="btn-line" href="../catalog/index.html">Увесь каталог <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="obs"><a href="#" class="ob"><img src="img/b-vredestein.webp" alt="Vredestein" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-toyo.svg" alt="Toyo" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-barum.svg" alt="Barum" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-lassa.webp" alt="Lassa" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-uniroyal.svg" alt="Uniroyal" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-sailun.webp" alt="Sailun" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-nitto.webp" alt="Nitto" height="28" loading="lazy"></a><a href="#" class="ob"><img src="img/b-riken.webp" alt="Riken" height="28" loading="lazy"></a></div></section>
 </div>
 </main>
 <div class="pg-toast" id="pgToast" role="status" aria-live="polite"></div>
@@ -1453,23 +1464,23 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
       <details class="col" open>
         <summary>Каталог</summary>
         <ul>
-          <li><a href="#catalog?season=winter">Зимові шини</a></li>
-          <li><a href="#catalog?season=summer">Літні шини</a></li>
-          <li><a href="#catalog?season=all">Всесезонні шини</a></li>
-          <li><a href="#catalog">Підбір за розміром</a></li>
-          <li><a href="#catalog-car">Підбір за авто</a></li>
-          <li><a href="#brands">Бренди</a></li>
+          <li><a href="../catalog/index.html?season=winter">Зимові шини</a></li>
+          <li><a href="../catalog/index.html?season=summer">Літні шини</a></li>
+          <li><a href="../catalog/index.html?season=all">Всесезонні шини</a></li>
+          <li><a href="../catalog/index.html">Підбір за розміром</a></li>
+          <li><a href="../catalog/index.html">Підбір за авто</a></li>
+          <li><a href="index.html">Бренди</a></li>
         </ul>
       </details>
       <details class="col" open>
         <summary>Покупцям</summary>
         <ul>
-          <li><a href="#delivery">Доставка та оплата</a></li>
-          <li><a href="#credit">Оплата частинами</a></li>
-          <li><a href="#warranty">Гарантія і повернення</a></li>
-          <li><a href="#info">Дізнайся про свою шину</a><a class="hot" href="#info">гід</a></li>
-          <li><a href="#blog">Інфоцентр</a></li>
-          <li><a href="#cabinet">Мій гараж</a></li>
+          <li><a href="../service/delivery.html">Доставка та оплата</a></li>
+          <li><a href="../service/delivery.html#parts">Оплата частинами</a></li>
+          <li><a href="../service/warranty.html">Гарантія і повернення</a></li>
+          <li><a href="../info/index.html#faq-tyre">Дізнайся про свою шину</a><a class="hot" href="../info/index.html#faq-tyre">гід</a></li>
+          <li><a href="../info/index.html">Інфоцентр</a></li>
+          <li><a href="../cabinet/index.html#garage">Мій гараж</a></li>
         </ul>
       </details>
       <details class="col" open>
@@ -1477,7 +1488,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
         <ul>
           <li><a href="#about">Про нас</a></li>
           <li><a href="#b2b">Юрособам і гурт</a></li>
-          <li><a href="#contacts">Контакти</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
           <li><a href="#reviews">Відгуки</a></li>
         </ul>
       </details>
@@ -1499,8 +1510,8 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
     <div class="legal">
       <span>© 2026 Шина buy · Інтернет-магазин шин</span>
       <nav aria-label="Юридична інформація">
-        <a href="#offer">Публічна оферта</a>
-        <a href="#privacy">Конфіденційність</a>
+        <a href="../service/offer.html">Публічна оферта</a>
+        <a href="../service/privacy.html">Конфіденційність</a>
       </nav>
       <div class="pay" aria-label="Способи оплати"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Частинами</span></div>
     </div>

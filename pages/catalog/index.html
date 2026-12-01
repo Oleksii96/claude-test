@@ -2924,6 +2924,17 @@ body,.bk-footer{background-color:#f2f1ec!important;background-image:url("data:im
 @media (max-width:440px){ #expert{contain-intrinsic-height:auto 700px;} }
 @media (max-width:400px){ #expert{contain-intrinsic-height:auto 770px;} }
 @media (max-width:380px){ #expert{contain-intrinsic-height:auto 834px;} }
+
+/* final: the acid button no longer twitches under the cursor. On a hover it goes 2 px up-left (as before; in a catalog card
+   the card goes 3 px more), and a cursor at its lower or right edge was left behind — the hover went off, the button came
+   back, the hover came on, and so on. While it is hovered, an invisible ::after 6 px larger down-right keeps the cursor on it
+   (only while hovered, so it never takes a click from a neighbour). Nothing is drawn: the look at rest and on a hover is the
+   same, and the label keeps its ClearType (position:relative only while hovered: a positioned button at rest, painted on its
+   own, lost ClearType on a dark block) */
+@media (hover:hover){
+  .ct-btn-acid:hover{position:relative;}
+  .ct-btn-acid:hover::after{content:"";position:absolute;left:0;top:0;right:-6px;bottom:-6px;}
+}
 </style>
 <style>
 html.gate-on{scrollbar-width:none;}
@@ -3089,26 +3100,26 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 
   <nav class="mobile-drawer">
     <div class="flex-between" style="margin-bottom:20px;">
-      <a href="../home/" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
+      <a href="../home/index.html" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
         <div><b>Шина buy</b></div>
       </a>
       <button class="btn-icon drawer-close" aria-label="Закрити"><svg class="icon">
           <use href="#icon-close"></use>
         </svg></button>
     </div>
-    <div class="drawer-item"><a href="../home/">Головна</a></div>
+    <div class="drawer-item"><a href="../home/index.html">Головна</a></div>
     <div class="drawer-item"><a href="#">Каталог шин <svg class="icon">
           <use href="#icon-chevron-down"></use>
         </svg></a>
       <div class="sub">
-        <a href="./">Всі шини</a>
-        <a href="./?season=winter">Зимові</a>
-        <a href="./?season=summer">Літні</a>
-        <a href="./?season=all">Всесезонні</a>
+        <a href="index.html">Всі шини</a>
+        <a href="index.html?season=winter">Зимові</a>
+        <a href="index.html?season=summer">Літні</a>
+        <a href="index.html?season=all">Всесезонні</a>
       </div>
     </div>
-    <div class="drawer-item"><a href="#">Про нас</a></div>
-    <div class="drawer-item"><a href="#">Контакти</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html#about">Про нас</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html">Контакти</a></div>
     <div class="drawer-phones" style="margin-top:24px;">
       <span class="drawer-phones-label">Зателефонуйте нам</span>
       <a href="tel:+380501234567">+38 (050) 123-45-67 <small>Київстар</small></a>
@@ -3140,7 +3151,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
             <use href="#icon-menu"></use>
           </svg></button>
 
-        <a href="../home/" class="logo">
+        <a href="../home/index.html" class="logo">
           <img class="mark" src="img/mark.webp" alt="Шина buy">
           <div><b>Шина buy</b><span
               style="display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px;">магазин
@@ -3148,36 +3159,36 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
         </a>
 
         <ul class="main-nav">
-          <li><a href="../home/">Головна</a></li>
+          <li><a href="../home/index.html">Головна</a></li>
           <li>
-            <a href="./">Каталог шин <svg class="icon">
+            <a href="index.html">Каталог шин <svg class="icon">
                 <use href="#icon-chevron-down"></use>
               </svg></a>
             <div class="mega">
               <div>
                 <h5>Сезон</h5>
-                <a href="./?season=winter">Зимові шини</a>
-                <a href="./?season=summer">Літні шини</a>
-                <a href="./?season=all">Всесезонні шини</a>
+                <a href="index.html?season=winter">Зимові шини</a>
+                <a href="index.html?season=summer">Літні шини</a>
+                <a href="index.html?season=all">Всесезонні шини</a>
               </div>
               <div>
                 <h5>Діаметр</h5>
-                <a href="./?r=15">R15</a>
-                <a href="./?r=16">R16</a>
-                <a href="./?r=17">R17</a>
-                <a href="./?r=18">R18</a>
+                <a href="index.html?r=15">R15</a>
+                <a href="index.html?r=16">R16</a>
+                <a href="index.html?r=17">R17</a>
+                <a href="index.html?r=18">R18</a>
               </div>
               <div>
                 <h5>Популярні бренди</h5>
-                <a href="./?brand=michelin">Michelin</a>
-                <a href="./?brand=continental">Continental</a>
-                <a href="./?brand=nokian">Nokian</a>
-                <a href="./?brand=goodyear">Goodyear</a>
+                <a href="index.html?brand=michelin">Michelin</a>
+                <a href="index.html?brand=continental">Continental</a>
+                <a href="index.html?brand=nokian">Nokian</a>
+                <a href="index.html?brand=goodyear">Goodyear</a>
               </div>
             </div>
           </li>
-          <li><a href="#">Про нас</a></li>
-          <li><a href="#">Контакти</a></li>
+          <li><a href="../service/contacts.html#about">Про нас</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
         </ul>
 
         <div class="phone-drop hide-mobile">
@@ -3201,13 +3212,13 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
           <button class="btn-icon" data-search-open aria-label="Пошук"><svg class="icon">
               <use href="#icon-search"></use>
             </svg></button>
-          <a class="btn-icon hide-mobile" href="#" aria-label="Кабінет"><svg class="icon">
+          <a class="btn-icon hide-mobile" href="../cabinet/login.html" aria-label="Кабінет"><svg class="icon">
               <use href="#icon-user"></use>
             </svg></a>
-          <a class="btn-icon hide-mobile action-btn" href="#" aria-label="Обране"><svg class="icon">
+          <a class="btn-icon hide-mobile action-btn" href="../checkout/index.html#fav" aria-label="Обране"><svg class="icon">
               <use href="#icon-heart"></use>
             </svg><span class="action-count">2</span></a>
-          <a class="btn-icon action-btn" href="#" aria-label="Кошик"><svg class="icon">
+          <a class="btn-icon action-btn" href="../checkout/index.html" aria-label="Кошик"><svg class="icon">
               <use href="#icon-cart"></use>
             </svg><span class="action-count">3</span></a>
         </div>
@@ -3217,7 +3228,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 </div>
 <main class="ct" id="ct">
   <div class="ct-wrap">
-    <nav class="ct-crumbs" aria-label="Ви тут"><a href="../home/">Головна</a><i>/</i><span>Шини</span></nav>
+    <nav class="ct-crumbs" aria-label="Ви тут"><a href="../home/index.html">Головна</a><i>/</i><span>Шини</span></nav>
     <header class="ct-head">
       <h1 id="ctH1">Каталог шин</h1>
       <p class="ct-lead" id="ctLead"><b>22 шини</b> · від <b>1&nbsp;600 ₴</b> за шт · 20 у наявності, відправка сьогодні</p>
@@ -3342,7 +3353,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
                   </div>
                 </div>
 
-                <div class="hx-tire"><canvas id="hxTire" aria-hidden="true"></canvas><div class="hx-tire-cap" id="hxTireCap"></div><button type="button" class="hx-what" id="hxWhat" aria-label="Де знайти розмір?" aria-haspopup="dialog"><svg viewBox="0 .3 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.8 9.2a3.2 3.2 0 1 1 5 2.65c-1.1.75-1.8 1.45-1.8 2.75"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button><a class="hx-read" href="../home/#marking">Читати маркування шини</a></div></div>
+                <div class="hx-tire"><canvas id="hxTire" aria-hidden="true"></canvas><div class="hx-tire-cap" id="hxTireCap"></div><button type="button" class="hx-what" id="hxWhat" aria-label="Де знайти розмір?" aria-haspopup="dialog"><svg viewBox="0 .3 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.8 9.2a3.2 3.2 0 1 1 5 2.65c-1.1.75-1.8 1.45-1.8 2.75"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button><a class="hx-read" href="../home/index.html#marking">Читати маркування шини</a></div></div>
                 <div class="hx-season-wrap">
                   <div class="hx-quick" id="hxQuick"><button type="button" class="hx-qbtn" aria-expanded="false">Популярні розміри<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="hx-qlist" hidden></div></div>
                   <div class="hx-title">Сезон</div>
@@ -3536,23 +3547,23 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
       <details class="col" open>
         <summary>Каталог</summary>
         <ul>
-          <li><a href="#catalog?season=winter">Зимові шини</a></li>
-          <li><a href="#catalog?season=summer">Літні шини</a></li>
-          <li><a href="#catalog?season=all">Всесезонні шини</a></li>
-          <li><a href="#catalog">Підбір за розміром</a></li>
-          <li><a href="#catalog-car">Підбір за авто</a></li>
-          <li><a href="#brands">Бренди</a></li>
+          <li><a href="index.html?season=winter">Зимові шини</a></li>
+          <li><a href="index.html?season=summer">Літні шини</a></li>
+          <li><a href="index.html?season=all">Всесезонні шини</a></li>
+          <li><a href="index.html">Підбір за розміром</a></li>
+          <li><a href="index.html">Підбір за авто</a></li>
+          <li><a href="../brand/index.html">Бренди</a></li>
         </ul>
       </details>
       <details class="col" open>
         <summary>Покупцям</summary>
         <ul>
-          <li><a href="#delivery">Доставка та оплата</a></li>
-          <li><a href="#credit">Оплата частинами</a></li>
-          <li><a href="#warranty">Гарантія і повернення</a></li>
-          <li><a href="#info">Дізнайся про свою шину</a><a class="hot" href="#info">гід</a></li>
-          <li><a href="#blog">Інфоцентр</a></li>
-          <li><a href="#cabinet">Мій гараж</a></li>
+          <li><a href="../service/delivery.html">Доставка та оплата</a></li>
+          <li><a href="../service/delivery.html#parts">Оплата частинами</a></li>
+          <li><a href="../service/warranty.html">Гарантія і повернення</a></li>
+          <li><a href="../info/index.html#faq-tyre">Дізнайся про свою шину</a><a class="hot" href="../info/index.html#faq-tyre">гід</a></li>
+          <li><a href="../info/index.html">Інфоцентр</a></li>
+          <li><a href="../cabinet/index.html#garage">Мій гараж</a></li>
         </ul>
       </details>
       <details class="col" open>
@@ -3560,7 +3571,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
         <ul>
           <li><a href="#about">Про нас</a></li>
           <li><a href="#b2b">Юрособам і гурт</a></li>
-          <li><a href="#contacts">Контакти</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
           <li><a href="#reviews">Відгуки</a></li>
         </ul>
       </details>
@@ -3582,8 +3593,8 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
     <div class="legal">
       <span>© 2026 Шина buy · Інтернет-магазин шин</span>
       <nav aria-label="Юридична інформація">
-        <a href="#offer">Публічна оферта</a>
-        <a href="#privacy">Конфіденційність</a>
+        <a href="../service/offer.html">Публічна оферта</a>
+        <a href="../service/privacy.html">Конфіденційність</a>
       </nav>
       <div class="pay" aria-label="Способи оплати"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Частинами</span></div>
     </div>

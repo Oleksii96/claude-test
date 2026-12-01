@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Оформлення замовлення — кошик v10 — Шина buy</title>
+<title>Оформлення замовлення — кошик v16 — Шина buy</title>
 <meta name="description" content="Кошик і оформлення замовлення шин: доставка Новою поштою, оплата карткою, частинами чи під час отримання.">
 <link rel="icon" type="image/png" href="img/fav-64.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{var fv=JSON.parse(localStorage.getItem('shina-fav')||'[]');if(fv&&fv.length){var fh=document.documentElement;fh.classList.add('fav-wait');document.addEventListener('DOMContentLoaded',function(){fh.classList.remove('fav-wait')})}}catch(e){}</script>
 <style>
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 800;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 800;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -1065,6 +1066,122 @@ body,.bk-footer{background-color:#f2f1ec!important;background-image:url("data:im
 @media (max-width:820px){ #sum{contain-intrinsic-height:auto 653.5px;} }
 @media (max-width:400px){ #sum{contain-intrinsic-height:auto 672.25px;} }
 @media (max-width:820px){ #sum{content-visibility:auto;overflow-clip-margin:24px;} }
+
+/* v11: «Не зараз — в улюблене» — a line of the cart put aside under the cart and back with one press */
+@keyframes fvBeat{35%{transform:scale(1.28);}65%{transform:scale(.94);}}
+.it.fav-out .it-ph img,.it.fav-in .it-ph img{opacity:0;}
+.fav{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);}
+.fav-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:12px;}
+.fav-ic{display:grid;place-items:center;width:26px;height:26px;flex:none;background:var(--ink);}
+.pg .fav-ic .i{width:15px;height:15px;stroke:var(--acid);fill:var(--acid);}
+.fav-h b{font-family:var(--disp);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;}
+.fav-h small{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--ink-2);}
+.fav-h span:last-child{font-size:13px;color:var(--ink-2);}
+.fav-l{display:flex;flex-direction:column;gap:8px;}
+.fv{display:grid;grid-template-columns:56px minmax(0,1fr) auto 34px;align-items:center;gap:12px;padding:10px;background:var(--paper);border:1px solid var(--line);transition:opacity .3s,transform .3s;}
+.fv.gone{opacity:0;transform:translateX(30px);}
+.fv-ph{position:relative;width:56px;height:56px;background:var(--white);border:1px solid var(--line);}
+.fv-ph img{display:block;width:100%;height:100%;object-fit:contain;padding:4px;transform-origin:50% 85%;}
+.fv.wait .fv-ph img{opacity:0;}
+.fv-ph .it-sea{width:18px;height:18px;}
+.pg .fv-ph .it-sea .i{width:11px;height:11px;}
+.fv-nm{display:flex;flex-direction:column;min-width:0;}
+.fv-nm small{font-family:var(--disp);font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);}
+.fv-nm b{font-family:var(--disp);font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:-.03em;line-height:1.15;}
+.fv-nm span{margin-top:3px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);}
+.fv-nm i{font-style:normal;white-space:nowrap;}
+.fv-go{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px 0 12px;font-weight:800;font-size:13.5px;white-space:nowrap;background:linear-gradient(225deg,transparent 7.5px,var(--acid) 8px);transition:transform .12s ease,filter .12s ease;}
+.pg .fv-go .i{width:16px;height:16px;}
+.fv-x{display:grid;place-items:center;width:34px;height:34px;border:1px solid transparent;color:var(--ink-2);transition:border-color .12s,color .12s;}
+.fv-ghost{position:absolute;z-index:340;margin:0;pointer-events:none;}
+.fly{position:absolute;z-index:350;pointer-events:none;}
+.fly img{display:block;width:100%;height:100%;object-fit:contain;}
+@media (hover:hover){
+  .it-fav:hover{color:var(--ink);}
+  .it-fav:hover .i{fill:var(--acid);animation:fvBeat .5s ease;}
+  .it-act .it-x:hover{color:var(--bad);}
+  .fv-go:hover{transform:translate(-2px,-2px);filter:drop-shadow(3px 3px 0 var(--ink));}
+  .fv-x:hover{border-color:var(--bad);color:var(--bad);}
+}
+.fav-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media (max-width:640px){
+  .fv{grid-template-columns:52px minmax(0,1fr) 34px;grid-template-areas:"ph nm x" "ph go go";row-gap:8px;align-items:start;}
+  .fv-ph{grid-area:ph;width:52px;height:52px;} .fv-nm{grid-area:nm;} .fv-go{grid-area:go;justify-self:start;} .fv-x{grid-area:x;margin:-4px -4px 0 0;}
+}
+
+/* v14: a quiet line — at rest the photo, the name, the size with the stock, «4 шт», the sum and two grey icons; on hover
+   (or a key in the line) the count opens, the price of one comes, the icons say what they do. Room for all is kept */
+.it-row{align-items:center;gap:6px 12px;}
+.it-act{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.it-act button{position:relative;display:grid;place-items:center;width:36px;height:36px;border:0;color:var(--ink-2);transition:color .12s;}
+.pg .it-act .i{width:18px;height:18px;}
+.it-fav .i{transition:fill .15s;}
+.it-act .tip{position:absolute;z-index:2;right:0;bottom:calc(100% + 2px);padding:6px 10px;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;}
+.it-act .it-x .tip{bottom:auto;top:calc(100% + 2px);transform:translateY(-4px);}
+.it-sw{display:none;}
+@media (hover:hover) and (min-width:641px){
+  .qty output::after{content:" шт";font-size:11px;font-weight:700;color:var(--ink-2);}
+  .qty{width:max-content;margin:0 auto;border-color:transparent;background:transparent;transition:border-color .15s,background .15s;}
+  .qty button{opacity:0;transition:opacity .15s,background .12s;}
+  .it-set:not(.warn),.it-pr span{opacity:0;transition:opacity .15s;}
+  .it:hover .qty,.it:has(:focus-visible) .qty{border-color:var(--ink);background:var(--white);}
+  .it:hover .qty button,.it:has(:focus-visible) .qty button,.it:hover .it-set,.it:has(:focus-visible) .it-set,.it:hover .it-pr span,.it:has(:focus-visible) .it-pr span{opacity:1;}
+  .it:hover .it-act button{color:var(--ink);}
+  .it-act button:hover .tip,.it-act button:focus-visible .tip{opacity:1;transform:none;}
+}
+@media (hover:hover) and (min-width:641px) and (max-width:1100px){
+  .it-q{justify-self:start;}
+  .it-act .it-x .tip{top:50%;right:calc(100% + 6px);margin-top:-12px;transform:translateX(4px);}
+}
+@media (max-width:1100px){
+  .it-act{grid-area:x;align-self:start;}
+}
+@media (max-width:640px){
+  .it{z-index:1;background:var(--white);touch-action:pan-y;}
+  .it-act .tip{display:none;}
+  #st-cart{overflow:clip;}
+  .its{position:relative;}
+  .it-sw{position:absolute;left:0;right:0;z-index:0;display:flex;align-items:center;pointer-events:none;transition:background .15s;}
+  .it-sw span{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:96px;font-weight:800;font-size:12px;line-height:1.15;text-align:center;}
+  .pg .it-sw .i{width:24px;height:24px;transition:transform .18s cubic-bezier(.3,1.6,.5,1);}
+  .it-sw.r{justify-content:flex-end;background:#eef6c8;}
+  .it-sw.r .sw-r{display:flex;color:var(--ink);}
+  .it-sw.r .i{fill:var(--ink);}
+  .it-sw.l{background:var(--bad-bg);}
+  .it-sw.l .sw-l{display:flex;color:var(--bad);}
+  .it-sw.r.go{background:var(--acid);}
+  .it-sw.l.go{background:var(--bad);}
+  .it-sw.l.go .sw-l{color:#fff;}
+  .it-sw.go .i{transform:scale(1.3);}
+}
+@media (max-width:640px){ .it-dot{display:block;height:0;overflow:hidden;} }
+
+/* final: the acid button no longer twitches under the cursor. On a hover it goes 2 px up-left (as before; in a catalog card
+   the card goes 3 px more), and a cursor at its lower or right edge was left behind — the hover went off, the button came
+   back, the hover came on, and so on. While it is hovered, an invisible ::after 6 px larger down-right keeps the cursor on it
+   (only while hovered, so it never takes a click from a neighbour). Nothing is drawn: the look at rest and on a hover is the
+   same, and the label keeps its ClearType (position:relative only while hovered: a positioned button at rest, painted on its
+   own, lost ClearType on a dark block) */
+@media (hover:hover){
+  .btn-acid:hover{position:relative;}
+  .btn-acid:hover::after{content:"";position:absolute;left:0;top:0;right:-6px;bottom:-6px;}
+}
+
+/* v16: the track comes drawn — the posts at their steps and the tyre with its print at the step «now» before the script
+   places them (the same place; its first placing drops .pre). A computer: the square of a step is first (17 px into a
+   quarter); a phone: the middles of the quarters */
+#pins i:nth-child(1){left:17px;} #pins i:nth-child(2){left:calc(17px + 25%);} #pins i:nth-child(3){left:calc(17px + 50%);} #pins i:nth-child(4){left:calc(17px + 75%);}
+.road-lane.pre .tyre{left:calc(17px + 25%);}
+.road-lane.pre .trail{transform:translateY(-50%) translateX(calc(17px - 75%));}
+.road-lane.pre .trail i{transform:translateX(calc(75% - 17px));}
+@media (max-width:640px){
+  #pins i:nth-child(1){left:12.5%;} #pins i:nth-child(2){left:37.5%;} #pins i:nth-child(3){left:62.5%;} #pins i:nth-child(4){left:87.5%;}
+  .road-lane.pre .tyre{left:37.5%;}
+  .road-lane.pre .trail{transform:translateY(-50%) translateX(-62.5%);}
+  .road-lane.pre .trail i{transform:translateX(62.5%);}
+}
+/* v16: favourites kept in the browser — the track, the cart and the total wait (unseen) until the script puts them aside */
+html.fav-wait .road,html.fav-wait .co-grid,html.fav-wait .mbar{visibility:hidden;}
 </style>
 <style>
 html.gate-on{scrollbar-width:none;}
@@ -1230,26 +1347,26 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 
   <nav class="mobile-drawer">
     <div class="flex-between" style="margin-bottom:20px;">
-      <a href="../home/" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
+      <a href="../home/index.html" class="logo"><img class="mark" src="img/mark.webp" alt="Шина buy">
         <div><b>Шина buy</b></div>
       </a>
       <button class="btn-icon drawer-close" aria-label="Закрити"><svg class="icon">
           <use href="#icon-close"></use>
         </svg></button>
     </div>
-    <div class="drawer-item"><a href="../home/">Головна</a></div>
+    <div class="drawer-item"><a href="../home/index.html">Головна</a></div>
     <div class="drawer-item"><a href="#">Каталог шин <svg class="icon">
           <use href="#icon-chevron-down"></use>
         </svg></a>
       <div class="sub">
-        <a href="../catalog/">Всі шини</a>
-        <a href="../catalog/?season=winter">Зимові</a>
-        <a href="../catalog/?season=summer">Літні</a>
-        <a href="../catalog/?season=all">Всесезонні</a>
+        <a href="../catalog/index.html">Всі шини</a>
+        <a href="../catalog/index.html?season=winter">Зимові</a>
+        <a href="../catalog/index.html?season=summer">Літні</a>
+        <a href="../catalog/index.html?season=all">Всесезонні</a>
       </div>
     </div>
-    <div class="drawer-item"><a href="#">Про нас</a></div>
-    <div class="drawer-item"><a href="#">Контакти</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html#about">Про нас</a></div>
+    <div class="drawer-item"><a href="../service/contacts.html">Контакти</a></div>
     <div class="drawer-phones" style="margin-top:24px;">
       <span class="drawer-phones-label">Зателефонуйте нам</span>
       <a href="tel:+380501234567">+38 (050) 123-45-67 <small>Київстар</small></a>
@@ -1281,7 +1398,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
             <use href="#icon-menu"></use>
           </svg></button>
 
-        <a href="../home/" class="logo">
+        <a href="../home/index.html" class="logo">
           <img class="mark" src="img/mark.webp" alt="Шина buy">
           <div><b>Шина buy</b><span
               style="display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px;">магазин
@@ -1289,36 +1406,36 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
         </a>
 
         <ul class="main-nav">
-          <li><a href="../home/">Головна</a></li>
+          <li><a href="../home/index.html">Головна</a></li>
           <li>
-            <a href="../catalog/">Каталог шин <svg class="icon">
+            <a href="../catalog/index.html">Каталог шин <svg class="icon">
                 <use href="#icon-chevron-down"></use>
               </svg></a>
             <div class="mega">
               <div>
                 <h5>Сезон</h5>
-                <a href="../catalog/?season=winter">Зимові шини</a>
-                <a href="../catalog/?season=summer">Літні шини</a>
-                <a href="../catalog/?season=all">Всесезонні шини</a>
+                <a href="../catalog/index.html?season=winter">Зимові шини</a>
+                <a href="../catalog/index.html?season=summer">Літні шини</a>
+                <a href="../catalog/index.html?season=all">Всесезонні шини</a>
               </div>
               <div>
                 <h5>Діаметр</h5>
-                <a href="../catalog/?r=15">R15</a>
-                <a href="../catalog/?r=16">R16</a>
-                <a href="../catalog/?r=17">R17</a>
-                <a href="../catalog/?r=18">R18</a>
+                <a href="../catalog/index.html?r=15">R15</a>
+                <a href="../catalog/index.html?r=16">R16</a>
+                <a href="../catalog/index.html?r=17">R17</a>
+                <a href="../catalog/index.html?r=18">R18</a>
               </div>
               <div>
                 <h5>Популярні бренди</h5>
-                <a href="../catalog/?brand=michelin">Michelin</a>
-                <a href="../catalog/?brand=continental">Continental</a>
-                <a href="../catalog/?brand=nokian">Nokian</a>
-                <a href="../catalog/?brand=goodyear">Goodyear</a>
+                <a href="../catalog/index.html?brand=michelin">Michelin</a>
+                <a href="../catalog/index.html?brand=continental">Continental</a>
+                <a href="../catalog/index.html?brand=nokian">Nokian</a>
+                <a href="../catalog/index.html?brand=goodyear">Goodyear</a>
               </div>
             </div>
           </li>
-          <li><a href="#">Про нас</a></li>
-          <li><a href="#">Контакти</a></li>
+          <li><a href="../service/contacts.html#about">Про нас</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
         </ul>
 
         <div class="phone-drop hide-mobile">
@@ -1342,13 +1459,13 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
           <button class="btn-icon" data-search-open aria-label="Пошук"><svg class="icon">
               <use href="#icon-search"></use>
             </svg></button>
-          <a class="btn-icon hide-mobile" href="#" aria-label="Кабінет"><svg class="icon">
+          <a class="btn-icon hide-mobile" href="../cabinet/login.html" aria-label="Кабінет"><svg class="icon">
               <use href="#icon-user"></use>
             </svg></a>
-          <a class="btn-icon hide-mobile action-btn" href="#" aria-label="Обране"><svg class="icon">
+          <a class="btn-icon hide-mobile action-btn" href="index.html#fav" aria-label="Обране"><svg class="icon">
               <use href="#icon-heart"></use>
             </svg><span class="action-count">2</span></a>
-          <a class="btn-icon action-btn" href="#" aria-label="Кошик"><svg class="icon">
+          <a class="btn-icon action-btn" href="index.html" aria-label="Кошик"><svg class="icon">
               <use href="#icon-cart"></use>
             </svg><span class="action-count">8</span></a>
         </div>
@@ -1358,16 +1475,16 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
 </div>
 <main class="pg co" id="co">
 <div class="pg-wrap">
-  <nav class="crumbs" aria-label="Ви тут"><a href="../home/">Головна</a><i>/</i><a href="../catalog/">Шини</a><i>/</i><span>Оформлення замовлення</span></nav>
+  <nav class="crumbs" aria-label="Ви тут"><a href="../home/index.html">Головна</a><i>/</i><a href="../catalog/index.html">Шини</a><i>/</i><span>Оформлення замовлення</span></nav>
   <div class="co-head">
     <h1 class="h1">Оформлення <mark>замовлення</mark></h1>
-    <a class="co-back" href="../catalog/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Продовжити покупки</a>
+    <a class="co-back" href="../catalog/index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Продовжити покупки</a>
   </div>
 
   <div class="road-sen" id="roadSen" aria-hidden="true"></div>
   <div class="road" id="road" aria-label="Кроки оформлення">
     <ol class="rs"><li data-s="cart" class="ok"><span class="rs-dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.7 12.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7.5H6.2"/></svg></span><span class="rs-t">Кошик</span></li><li data-s="who" class="now"><span class="rs-dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg></span><span class="rs-t">Контакти</span></li><li data-s="ship"><span class="rs-dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="rs-t">Доставка</span></li><li data-s="pay"><span class="rs-dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg></span><span class="rs-t">Оплата</span></li></ol>
-    <div class="road-lane" aria-hidden="true"><span class="trail" id="trail"><i></i></span><span class="pins" id="pins"><i class="ok"></i><i class="now"></i><i></i><i></i></span><span class="tyre" id="roadCar"><i></i></span></div>
+    <div class="road-lane pre" aria-hidden="true"><span class="trail" id="trail"><i></i></span><span class="pins" id="pins"><i class="ok"></i><i class="now"></i><i></i><i></i></span><span class="tyre" id="roadCar"><i></i></span></div>
   </div>
 
   <div class="co-grid">
@@ -1378,30 +1495,30 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
   <div class="it-ph"><img src="img/pc7-1.webp" alt="Continental PremiumContact 7" width="240" height="240" decoding="async"><span class="it-sea"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></div>
   <div class="it-mid">
     <div class="it-nm"><small>Continental</small><b>PremiumContact 7</b></div>
-    <div class="it-row"><span class="it-plate"><b>205/55 R16</b>91V</span><span class="it-eu"><span class="ar f-B">B</span><span class="ar w-A">A</span><span class="db">71<small>дБ</small></span></span></div>
-    <div class="it-stock"><i></i>12 шт · відправимо сьогодні</div>
+    <div class="it-row"><span class="it-plate"><b>205/55 R16</b>91V</span><div class="it-stock"><i></i>Відправимо сьогодні</div></div>
   </div>
   <div class="it-q">
     <div class="qty" role="group" aria-label="Кількість"><button type="button" data-d="-1" aria-label="Менше">−</button><output>4</output><button type="button" data-d="1" aria-label="Більше">+</button></div>
     <div class="it-set">комплект — 4 шт</div>
   </div>
   <div class="it-pr"><b class="it-sum">14 760 ₴</b><span>3 690 ₴/шт <del>3 990</del></span></div>
-  <button type="button" class="it-x" aria-label="Прибрати з кошика"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg></button>
+  <div class="it-act"><button type="button" class="it-fav" aria-label="В улюблене"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg><span class="tip">В улюблене</span></button><button type="button" class="it-x" aria-label="Прибрати з кошика"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg><span class="tip">Прибрати</span></button></div>
 </article><article class="it" data-id="pol5" data-sea="w">
   <div class="it-ph"><img src="img/polaris5-1.webp" alt="Barum Polaris 5" width="240" height="240" decoding="async"><span class="it-sea"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="M9.5 4 12 5.8 14.5 4M9.5 20 12 18.2 14.5 20"/></svg></span></div>
   <div class="it-mid">
     <div class="it-nm"><small>Barum</small><b>Polaris 5</b></div>
-    <div class="it-row"><span class="it-plate"><b>205/55 R16</b>91H</span><span class="it-eu"><span class="ar f-C">C</span><span class="ar w-B">B</span><span class="db">72<small>дБ</small></span></span></div>
-    <div class="it-stock"><i></i>Останні 6 шт · сьогодні</div>
+    <div class="it-row"><span class="it-plate"><b>205/55 R16</b>91H</span><div class="it-stock"><i></i><span>Останній комплект<span class="it-dot"> · </span>сьогодні</span></div></div>
   </div>
   <div class="it-q">
     <div class="qty" role="group" aria-label="Кількість"><button type="button" data-d="-1" aria-label="Менше">−</button><output>4</output><button type="button" data-d="1" aria-label="Більше">+</button></div>
     <div class="it-set">комплект — 4 шт</div>
   </div>
   <div class="it-pr"><b class="it-sum">11 360 ₴</b><span>2 840 ₴/шт</span></div>
-  <button type="button" class="it-x" aria-label="Прибрати з кошика"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg></button>
+  <div class="it-act"><button type="button" class="it-fav" aria-label="В улюблене"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg><span class="tip">В улюблене</span></button><button type="button" class="it-x" aria-label="Прибрати з кошика"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg><span class="tip">Прибрати</span></button></div>
 </article></div>
-        <div class="cart-empty" id="cartEmpty" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.7 12.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7.5H6.2"/></svg><b>Кошик порожній</b><span>Поверніть шини або загляньте в каталог.</span><a class="btn-line" href="../catalog/">До каталогу</a></div>
+        <div class="cart-empty" id="cartEmpty" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.7 12.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7.5H6.2"/></svg><b>Кошик порожній</b><span>Поверніть шини або загляньте в каталог.</span><a class="btn-line" href="../catalog/index.html">До каталогу</a></div>
+        <div class="fav" id="fav" hidden><div class="fav-h"><span class="fav-ic" id="favIc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></span><b>Улюблене</b><small id="favN">0</small><span>Відклали на потім — повернете в кошик одним натиском</span></div><div class="fav-l" id="favL"></div></div>
+        <p class="fav-live" id="favLive" aria-live="polite"></p>
         <div class="svs"><label class="sv"><input type="checkbox" data-k="fit" data-p="1200"><span class="sv-sw" aria-hidden="true"></span><span class="sv-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5l-8 8a2.1 2.1 0 0 1-3-3l8-8a4 4 0 0 1-2-2z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></svg></span>
   <span class="sv-t"><b>Шиномонтаж у нашому пункті</b><small>Зняти, змонтувати й збалансувати 4 колеса R16. Запис на зручний час.</small></span><span class="sv-p">+ 1 200 ₴</span></label><label class="sv"><input type="checkbox" data-k="store" data-p="900"><span class="sv-sw" aria-hidden="true"></span><span class="sv-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M6.5 20v-7h11v7M6.5 16h11"/></svg></span>
   <span class="sv-t"><b>Сезонне зберігання</b><small>Заберемо ваші зняті шини й збережемо до наступного сезону.</small></span><span class="sv-p">+ 900 ₴</span></label><label class="sv"><input type="checkbox" data-k="bags" data-p="0" checked><span class="sv-sw" aria-hidden="true"></span><span class="sv-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>
@@ -1414,7 +1531,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
       </section>
 
       <section class="st now" id="st-who" data-s="who">
-        <div class="st-h"><span class="st-n">02</span><h2>Контакти</h2><a class="st-link" href="../cabinet/">Вже купували? Увійти</a></div>
+        <div class="st-h"><span class="st-n">02</span><h2>Контакти</h2><a class="st-link" href="../cabinet/login.html">Вже купували? Увійти</a></div>
         <div class="fields">
           <div class="fd"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 (0__) ___-__-__"><small class="fd-e">Введіть 10 цифр номера</small></div>
           <div class="fd"><label for="fName">Ім'я</label><input id="fName" type="text" autocomplete="given-name" placeholder="Олександр"><small class="fd-e">Як до вас звертатися</small></div>
@@ -1473,7 +1590,7 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
     <h2 id="doneT">№ <span id="doneNo">24-118 523</span></h2>
     <p id="doneTxt">Ми вже збираємо шини. SMS з номером накладної прийде, щойно передамо їх Новій пошті.</p>
     <ol class="done-next"><li><b>Сьогодні</b> — зберемо й перевіримо дату виробництва (DOT)</li><li><b id="doneEta">23 листопада</b> — комплект у вашому відділенні</li><li><b>14 днів</b> — на обмін чи повернення</li></ol>
-    <div class="done-act"><a class="btn-acid" href="../cabinet/#track">Відстежити в кабінеті <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-line" href="../home/">На головну</a></div>
+    <div class="done-act"><a class="btn-acid" href="../cabinet/index.html#track">Відстежити в кабінеті <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-line" href="../home/index.html">На головну</a></div>
   </div>
 </div>
 </main>
@@ -1505,31 +1622,31 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
       <details class="col" open>
         <summary>Каталог</summary>
         <ul>
-          <li><a href="#catalog?season=winter">Зимові шини</a></li>
-          <li><a href="#catalog?season=summer">Літні шини</a></li>
-          <li><a href="#catalog?season=all">Всесезонні шини</a></li>
-          <li><a href="#catalog">Підбір за розміром</a></li>
-          <li><a href="#catalog-car">Підбір за авто</a></li>
-          <li><a href="#brands">Бренди</a></li>
+          <li><a href="../catalog/index.html?season=winter">Зимові шини</a></li>
+          <li><a href="../catalog/index.html?season=summer">Літні шини</a></li>
+          <li><a href="../catalog/index.html?season=all">Всесезонні шини</a></li>
+          <li><a href="../catalog/index.html">Підбір за розміром</a></li>
+          <li><a href="../catalog/index.html">Підбір за авто</a></li>
+          <li><a href="../brand/index.html">Бренди</a></li>
         </ul>
       </details>
       <details class="col" open>
         <summary>Покупцям</summary>
         <ul>
-          <li><a href="#delivery">Доставка та оплата</a></li>
-          <li><a href="#credit">Оплата частинами</a></li>
-          <li><a href="#warranty">Гарантія і повернення</a></li>
-          <li><a href="#info">Дізнайся про свою шину</a><a class="hot" href="#info">гід</a></li>
-          <li><a href="#blog">Інфоцентр</a></li>
-          <li><a href="#cabinet">Мій гараж</a></li>
+          <li><a href="../service/delivery.html">Доставка та оплата</a></li>
+          <li><a href="../service/delivery.html#parts">Оплата частинами</a></li>
+          <li><a href="../service/warranty.html">Гарантія і повернення</a></li>
+          <li><a href="../info/index.html#faq-tyre">Дізнайся про свою шину</a><a class="hot" href="../info/index.html#faq-tyre">гід</a></li>
+          <li><a href="../info/index.html">Інфоцентр</a></li>
+          <li><a href="../cabinet/index.html#garage">Мій гараж</a></li>
         </ul>
       </details>
       <details class="col" open>
         <summary>Компанія</summary>
         <ul>
-          <li><a href="#about">Про нас</a></li>
+          <li><a href="../service/contacts.html#about">Про нас</a></li>
           <li><a href="#b2b">Юрособам і гурт</a></li>
-          <li><a href="#contacts">Контакти</a></li>
+          <li><a href="../service/contacts.html">Контакти</a></li>
           <li><a href="#reviews">Відгуки</a></li>
         </ul>
       </details>
@@ -1551,8 +1668,8 @@ html.gate-on body{padding-right:var(--gate-sb,0px);}
     <div class="legal">
       <span>© 2026 Шина buy · Інтернет-магазин шин</span>
       <nav aria-label="Юридична інформація">
-        <a href="#offer">Публічна оферта</a>
-        <a href="#privacy">Конфіденційність</a>
+        <a href="../service/offer.html">Публічна оферта</a>
+        <a href="../service/privacy.html">Конфіденційність</a>
       </nav>
       <div class="pay" aria-label="Способи оплати"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Частинами</span></div>
     </div>
@@ -1978,16 +2095,21 @@ var STK = (function () {
   }
 
   /* ---------- the cart: the count, removing (with «Повернути»), services, the promo code ---------- */
+  function qview(it, z, bump) {
+    it.querySelector('output').textContent = z.qty;
+    var sum = it.querySelector('.it-sum'); sum.textContent = PG.fmt(z.price * z.qty) + ' ₴'; if (bump) shoot(sum);
+    var set = it.querySelector('.it-set');
+    set.textContent = z.qty % 4 === 0 ? (z.qty === 4 ? 'комплект — 4 шт' : z.qty / 4 + ' ' + many(z.qty / 4, 'комплект', 'комплекти', 'комплектів')) : z.qty === 2 ? 'пара — на одну вісь' : 'зазвичай беруть 2 або 4';
+    set.classList.toggle('warn', z.qty % 2 === 1);
+  }
   document.getElementById('its').addEventListener('click', function (e) {
     var it = e.target.closest('.it'); if (!it) return; var z = items[it.dataset.id];
     var b = e.target.closest('[data-d]');
+    if (z.fav) return;                                   /* on its way to the favourites */
+    if (e.target.closest('.it-fav')) { if (!z.gone) fvPut(z, it); return; }
     if (b) {
       z.qty = Math.max(1, Math.min(99, z.qty + +b.dataset.d));
-      it.querySelector('output').textContent = z.qty;
-      var sum = it.querySelector('.it-sum'); sum.textContent = PG.fmt(z.price * z.qty) + ' ₴'; shoot(sum);
-      var set = it.querySelector('.it-set');
-      set.textContent = z.qty % 4 === 0 ? (z.qty === 4 ? 'комплект — 4 шт' : z.qty / 4 + ' ' + many(z.qty / 4, 'комплект', 'комплекти', 'комплектів')) : z.qty === 2 ? 'пара — на одну вісь' : 'зазвичай беруть 2 або 4';
-      set.classList.toggle('warn', z.qty % 2 === 1);
+      qview(it, z, true);
       paint(); return;
     }
     if (e.target.closest('.it-x')) {
@@ -2084,6 +2206,7 @@ var STK = (function () {
     var W = lane.offsetWidth;
     carEl.style.transform = tyreT(x); tyreIm.style.transform = frameT(roll.pos, fw());
     trail.style.transform = trailT(x, W); trailIm.style.transform = printT(x, W);
+    if (lane.classList.contains('pre')) lane.classList.remove('pre');   /* v16: the place drawn by CSS until now */
   }
   function stopRoll() {
     if (run) { var t = document.timeline.currentTime, a = rollAn[0], k = a && a.startTime !== null && t !== null ? Math.min(1, Math.max(0, (t - a.startTime) / run.dur)) : 0;
@@ -2194,7 +2317,201 @@ var STK = (function () {
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('done').hidden) { $('done').hidden = true; document.body.style.overflow = ''; } });
   [].forEach.call(document.querySelectorAll('.fd input,.fd select'), function (el) { el.addEventListener('input', function () { el.closest('.fd').classList.remove('bad'); }); el.addEventListener('change', function () { el.closest('.fd').classList.remove('bad'); }); });
 
+  /* ---------- v11: «Не зараз — в улюблене». A line is put aside into the favourites under the cart and comes back with one
+     press. For the cart it is taken off: the sums, the stacks and the counter go the way they go for the bin, and back the
+     way «Повернути» goes. The tyre flies over — lifted where it lay, thrown along an arc to its place, landing with a
+     squash: transforms and opacity, one animation on an element. The favourites are kept between visits (localStorage — a
+     stand-in for the account) ---------- */
+  var FK = 'shina-fav', fav = $('fav'), favL = $('favL'), favs = [], cards = {};
+  var CART_I = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.7 12.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7.5H6.2"/></svg>';
+  var BIN_I = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg>';
+  function fvSave() { try { localStorage.setItem(FK, JSON.stringify(favs.map(function (id) { return { id: id, qty: items[id].qty }; }))); } catch (e) {} }
+  function fvRead() { try { var a = JSON.parse(localStorage.getItem(FK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function fvLine(id) { return $('its').querySelector('.it[data-id="' + id + '"]'); }
+  function fvShow() { setHidden(fav, !favs.length); setText($('favN'), favs.length); }
+  function fvSay(t) { $('favLive').textContent = t; }
+  function fvCard(z) {
+    var it = fvLine(z.id), im = it.querySelector('.it-ph img'), nm = z.brand + ' ' + z.name, c = cards[z.id] = document.createElement('article');
+    c.className = 'fv'; c.dataset.id = z.id;
+    c.innerHTML = '<div class="fv-ph"><img src="' + im.getAttribute('src') + '" alt="' + im.alt + '" width="240" height="240" decoding="async">' + it.querySelector('.it-sea').outerHTML + '</div>' +
+      '<div class="fv-nm"><small>' + z.brand + '</small><b>' + z.name + '</b><span><i>' + it.querySelector('.it-plate b').textContent + ' ·</i> <i>' + z.qty + ' шт · ' + PG.fmt(z.price * z.qty) + ' ₴</i></span></div>' +
+      '<button type="button" class="fv-go" aria-label="Повернути в кошик: ' + nm + '">' + CART_I + 'В кошик</button>' +
+      '<button type="button" class="fv-x" aria-label="Прибрати з улюбленого: ' + nm + '">' + BIN_I + '</button>';
+    favL.appendChild(c); return c;
+  }
+  /* the flight: the tyre drawn in a picture (its box less the padding), on the page — so a scroll does not move it */
+  function fvBox(im) {
+    var r = im.getBoundingClientRect(), p = parseFloat(getComputedStyle(im).paddingLeft) || 0;
+    return { x: r.left + p + scrollX, y: r.top + p + scrollY, w: r.width - 2 * p, h: r.height - 2 * p };
+  }
+  function fvStop(z, quiet) { var o = z._fly; if (!o) return; z._fly = null; o.f.remove(); if (!quiet && o.end) o.end(); }
+  function fvFly(z, src, r, end) {
+    fvStop(z, true);
+    var f = document.createElement('div'); f.className = 'fly pg-pop'; f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'left:' + r.x.toFixed(2) + 'px;top:' + r.y.toFixed(2) + 'px;width:' + r.w.toFixed(2) + 'px;height:' + r.h.toFixed(2) + 'px';
+    f.innerHTML = '<img src="' + src + '" alt="">'; document.body.appendChild(f);
+    z._fly = { f: f, end: end }; return f;
+  }
+  var LIFT = { x: 0, y: -14, r: -12, k: 1.08 };
+  function pose(p) { return 'translate(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px) rotate(' + p.r.toFixed(2) + 'deg) scale(' + p.k.toFixed(4) + ')'; }
+  function fvLift(f, ms) { return f.animate([{ transform: 'none' }, { transform: pose(LIFT) }], { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }); }
+  /* from the lifted pose along an arc to the box t: a quadratic curve thrown out to the open side of the cart (the photos
+     stand at its left) and over the higher end; the tyre turns once the way it is thrown */
+  function fvToss(z, s, t, ms) {
+    var o = z._fly; if (!o) return;
+    var dx = t.x + t.w / 2 - s.x - s.w / 2, dy = t.y + t.h / 2 - s.y - s.h / 2, k1 = t.w / s.w;
+    var cx = (LIFT.x + dx) / 2 + Math.min(170, Math.abs(dy - LIFT.y) * .5), cy = Math.min(LIFT.y, dy) - Math.max(40, Math.min(110, Math.sqrt(dx * dx + dy * dy) * .22));
+    var turn = 360, ks = [];
+    for (var i = 0; i <= 20; i++) {
+      var u = i / 20, e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u), a = (1 - e) * (1 - e), b = 2 * (1 - e) * e, c = e * e;
+      ks.push({ offset: u, transform: pose({ x: a * LIFT.x + b * cx + c * dx, y: a * LIFT.y + b * cy + c * dy, r: LIFT.r + (turn - LIFT.r) * e, k: LIFT.k + (k1 - LIFT.k) * e }) });
+    }
+    o.f.getAnimations().forEach(function (an) { an.cancel(); });
+    o.f.animate(ks, { duration: ms, easing: 'linear', fill: 'forwards' }).onfinish = function () { if (z._fly === o) fvStop(z); };
+  }
+  function fvLand(im) { if (!PG.reduce) im.animate([{ transform: 'scale(1.1,.86)' }, { transform: 'scale(.97,1.04)', offset: .45 }, { transform: 'none' }], { duration: 340, easing: 'ease-out' }); }
+  function fvBeat() { if (!PG.reduce) $('favIc').animate([{ transform: 'none' }, { transform: 'scale(1.3)', offset: .35 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); }
+  /* a card that goes back to the cart: the favourites close up at once, a copy of it fades where it stood */
+  function fvGhost(c) {
+    if (PG.reduce) return;
+    var r = c.getBoundingClientRect(), g = c.cloneNode(true);
+    g.className = 'fv fv-ghost pg-pop'; g.removeAttribute('data-id'); g.setAttribute('aria-hidden', 'true'); g.inert = true;
+    g.style.cssText = 'left:' + (r.left + scrollX).toFixed(2) + 'px;top:' + (r.top + scrollY).toFixed(2) + 'px;width:' + r.width.toFixed(2) + 'px;height:' + r.height.toFixed(2) + 'px';
+    g.querySelector('.fv-ph img').style.opacity = 0;
+    document.body.appendChild(g);
+    g.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(6px) scale(.98)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { g.remove(); };
+  }
+  /* «Не зараз — в улюблене»: the line fades as for the bin, its tyre is lifted; then the card is there and the tyre flies to it */
+  function fvPut(z, it) {
+    z.gone = z.fav = true; favs.push(z.id); fvSave();
+    var im = it.querySelector('.it-ph img'), s = fvBox(im), ver = z._v = (z._v || 0) + 1, f = null;
+    it.classList.remove('fav-in'); it.classList.add('gone', 'fav-out');
+    if (!PG.reduce) { f = fvFly(z, im.getAttribute('src'), s, null); fvLift(f, 300); }
+    setTimeout(function () {
+      if (z._v !== ver) return;
+      it.hidden = true; it.classList.remove('fav-out');
+      var c = fvCard(z), ci = c.querySelector('.fv-ph img'); fvShow(); paint();
+      fvSay('Відклали в улюблене: ' + z.brand + ' ' + z.name);
+      if (!f || !z._fly || z._fly.f !== f) return;
+      c.classList.add('wait'); z._fly.end = function () { c.classList.remove('wait'); fvLand(ci); fvBeat(); };
+      fvToss(z, s, fvBox(ci), 640);
+    }, 300);
+  }
+  /* «В кошик»: the line comes back as with «Повернути», the tyre flies from the card to it */
+  function fvBack(z) {
+    var c = cards[z.id], it = fvLine(z.id), ci = c.querySelector('.fv-ph img'), s = fvBox(ci), src = ci.getAttribute('src');
+    z._v = (z._v || 0) + 1; fvStop(z, true);
+    z.fav = false; z.gone = false; favs.splice(favs.indexOf(z.id), 1); delete cards[z.id]; fvSave();
+    fvGhost(c); c.remove(); fvShow();
+    it.hidden = false; requestAnimationFrame(function () { it.classList.remove('gone'); }); paint();
+    fvSay('Повернули в кошик: ' + z.brand + ' ' + z.name);
+    if (PG.reduce) return;
+    var im = it.querySelector('.it-ph img'); im.style.transformOrigin = '50% 85%';
+    it.classList.add('fav-in');
+    var f = fvFly(z, src, s, function () { it.classList.remove('fav-in'); fvLand(im); });
+    fvLift(f, 200);
+    setTimeout(function () {
+      if (!z._fly || z._fly.f !== f) return;
+      /* where the line stands, less the shift it still slides in by */
+      var t = fvBox(im), m = new DOMMatrix(getComputedStyle(it).transform); t.x -= m.m41; t.y -= m.m42;
+      fvToss(z, s, t, 560);
+    }, 200);
+  }
+  /* the bin of a card: it leaves the favourites; «Повернути» puts it back there */
+  function fvDrop(z) {
+    var c = cards[z.id];
+    z._v = (z._v || 0) + 1; fvStop(z, true);
+    z.fav = false; favs.splice(favs.indexOf(z.id), 1); delete cards[z.id]; fvSave();
+    c.classList.remove('wait'); c.classList.add('gone'); setText($('favN'), favs.length);
+    setTimeout(function () { c.remove(); fvShow(); }, 300);
+    PG.toast('Прибрали з улюбленого: ' + z.brand + ' ' + z.name, function () {
+      if (z.fav || !z.gone) return;
+      z.fav = true; favs.push(z.id); fvSave(); fvCard(z); fvShow();
+    });
+  }
+  favL.addEventListener('click', function (e) {
+    var c = e.target.closest('.fv'); if (!c || c.classList.contains('gone')) return; var z = items[c.dataset.id];
+    if (e.target.closest('.fv-go')) fvBack(z); else if (e.target.closest('.fv-x')) fvDrop(z);
+  });
+  /* ---------- v12: a phone — a line is swiped: to the left an acid heart comes out from under it («В улюблене»), to the
+     right the red bin («Прибрати»); let go past the mark and it is done the way the buttons do it, short of it the line
+     springs back. The line moves by its transform (written only while the finger moves); the band under it is made for the
+     swipe and taken off after. Until a swipe is made once, the first line peeks to show it ---------- */
+  var its = $('its'), PH = matchMedia('(max-width:640px)'), drag = null, swiped = 0, peekA = null, peekU = null;
+  var SW_HTML = '<span class="sw-l">' + BIN_I + 'Прибрати</span><span class="sw-r">' + '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg>' + 'В улюблене</span>';
+  function swUnder(it) {
+    var u = document.createElement('div'); u.className = 'it-sw'; u.setAttribute('aria-hidden', 'true'); u.innerHTML = SW_HTML;
+    u.style.top = it.offsetTop + 'px'; u.style.height = it.offsetHeight + 'px'; its.appendChild(u); return u;
+  }
+  function swSet(d, x) {
+    var side = x < 0 ? 'r' : 'l', past = Math.abs(x) > d.lim;
+    if (d.side !== side) { d.side = side; d.past = null; d.u.className = 'it-sw ' + side; }
+    if (d.past !== past) { d.past = past; d.u.classList.toggle('go', past); if (past && navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
+    var v = past ? (x < 0 ? -1 : 1) * (d.lim + (Math.abs(x) - d.lim) * .45) : x;
+    d.it.style.transform = 'translateX(' + v.toFixed(1) + 'px)';
+  }
+  function swPeekStop() { if (peekA) { peekA.cancel(); peekA = null; } if (peekU) { peekU.remove(); peekU = null; } }
+  its.addEventListener('pointerdown', function (e) {
+    swPeekStop();
+    if (e.pointerType !== 'touch' || !PH.matches || drag) return;
+    var it = e.target.closest('.it'); if (!it || it.hidden || it.classList.contains('gone')) return;
+    var z = items[it.dataset.id]; if (z.gone || z.fav) return;
+    drag = { it: it, z: z, id: e.pointerId, x0: e.clientX, y0: e.clientY, on: false };
+  });
+  its.addEventListener('pointermove', function (e) {
+    var d = drag; if (!d || e.pointerId !== d.id) return;
+    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    if (!d.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { drag = null; return; }
+      if (Math.abs(dx) < 10) return;
+      d.on = true; d.lim = Math.min(120, d.it.offsetWidth * .34); d.u = swUnder(d.it); d.it.style.transition = 'none';
+      try { d.it.setPointerCapture(d.id); } catch (er) {}
+    }
+    swSet(d, dx);
+  });
+  function swEnd(e) {
+    var d = drag; if (!d || e.pointerId !== d.id) return; drag = null;
+    if (!d.on) return;
+    try { localStorage.setItem('shina-swipe', '1'); } catch (er) {}
+    if (d.past && e.type === 'pointerup') {
+      /* done: the line slides away under its colour; the same functions as the buttons */
+      d.it.style.transition = 'transform .3s cubic-bezier(.3,0,.2,1),opacity .3s';
+      if (d.side === 'r') fvPut(d.z, d.it); else d.it.querySelector('.it-x').click();
+      d.it.style.transform = 'translateX(' + (d.side === 'r' ? -1 : 1) * d.it.offsetWidth + 'px)';
+      setTimeout(function () { d.u.remove(); d.it.style.transform = d.it.style.transition = ''; }, 330);
+    } else {
+      d.it.style.transition = 'transform .28s cubic-bezier(.3,1.25,.5,1)'; d.it.style.transform = '';
+      setTimeout(function () { d.u.remove(); d.it.style.transition = ''; }, 300);
+    }
+    swiped = performance.now();
+  }
+  its.addEventListener('pointerup', swEnd); its.addEventListener('pointercancel', swEnd);
+  /* a press that ends a swipe is not a click on what lies under the finger */
+  its.addEventListener('click', function (e) { if (performance.now() - swiped < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
+  /* the first line peeks once to show the heart under it — until a swipe is made */
+  function swPeek() {
+    if (PG.reduce || !PH.matches || drag) return;
+    try { if (localStorage.getItem('shina-swipe')) return; } catch (e) {}
+    var it = [].filter.call(its.querySelectorAll('.it'), function (x) { return !x.hidden; })[0]; if (!it) return;
+    peekU = swUnder(it); peekU.className = 'it-sw r';
+    peekA = it.animate([{ transform: 'none' }, { transform: 'translateX(-96px)', offset: .3 }, { transform: 'translateX(-96px)', offset: .62 }, { transform: 'none' }], { duration: 1600, easing: 'cubic-bezier(.4,0,.2,1)' });
+    peekA.onfinish = swPeekStop;
+  }
+  if ('IntersectionObserver' in window && PH.matches) {
+    var swIo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { swIo.disconnect(); setTimeout(swPeek, 900); } }, { threshold: .25 }); swIo.observe(its);
+  }
+
+  /* what was put aside before opens in the favourites, with the count it had */
+  fvRead().forEach(function (o) {
+    var z = o && Object.prototype.hasOwnProperty.call(items, o.id) ? items[o.id] : null, it = z && fvLine(z.id);
+    if (!it || z.fav) return;
+    var q = Math.round(+o.qty); if (q >= 1 && q <= 99 && q !== z.qty) { z.qty = q; qview(it, z); }
+    z.gone = z.fav = true; favs.push(z.id); it.classList.add('gone'); it.hidden = true; fvCard(z);
+  });
+  fvShow();
+
   eta(); paint();
+  document.documentElement.classList.remove('fav-wait');
 })();
 
 </script>
